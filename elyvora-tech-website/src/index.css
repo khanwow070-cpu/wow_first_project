@@ -511,6 +511,11 @@ td{ vertical-align:middle; }
 }
 .ely-eyebrow::before{ content:""; width:1.5rem; height:2px; border-radius:2px; background:var(--color-action); }
 
+.ely-h1{
+  font-family:var(--font-display); font-weight:800; color:var(--color-heading);
+  font-size:clamp(2.1rem, 1.4rem + 3vw, 3.6rem); line-height:1.06; letter-spacing:-.03em;
+  text-wrap:balance;
+}
 .ely-h2{
   font-family:var(--font-display); font-weight:700; color:var(--color-heading);
   font-size:clamp(1.75rem, 1.2rem + 2.2vw, 2.9rem); line-height:1.12; letter-spacing:-.02em;

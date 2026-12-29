@@ -1,20 +1,7 @@
+// Only ElyvoraTech-owned images are referenced here. Third-party stock
+// (Pexels) hotlinks were removed: they are not owned by the company and
+// must not be displayed as client or team imagery.
 export const IMAGES = {
   laptopPerson: "/images/elyvora-laptop-back.webp",
   founder: "/images/muhammad-ibrahim-founder.jpg",
-  teamOffice: "https://images.pexels.com/photos/6804068/pexels-photo-6804068.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-  teamPair: "https://images.pexels.com/photos/6803554/pexels-photo-6803554.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-  teamWork: "https://images.pexels.com/photos/6804076/pexels-photo-6804076.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-  teamCollab: "https://images.pexels.com/photos/6803525/pexels-photo-6803525.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-  teamBreak: "https://images.pexels.com/photos/6805161/pexels-photo-6805161.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-  codeDebug: "https://images.pexels.com/photos/34803990/pexels-photo-34803990.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-  analytics: "https://images.pexels.com/photos/12969403/pexels-photo-12969403.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-  codeBlur: "https://images.pexels.com/photos/34804024/pexels-photo-34804024.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-  colorDash: "https://images.pexels.com/photos/17279854/pexels-photo-17279854.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-  laptopComm: "https://images.pexels.com/photos/8284731/pexels-photo-8284731.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-  browser: "https://images.pexels.com/photos/6986455/pexels-photo-6986455.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-  deskSetup: "https://images.pexels.com/photos/16323586/pexels-photo-16323586.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-  phoneHeart: "https://images.pexels.com/photos/7341880/pexels-photo-7341880.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-  phoneOutdoor: "https://images.pexels.com/photos/17467937/pexels-photo-17467937.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-  phoneSocial: "https://images.pexels.com/photos/8488289/pexels-photo-8488289.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-  phoneHand: "https://images.pexels.com/photos/574284/pexels-photo-574284.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
 };

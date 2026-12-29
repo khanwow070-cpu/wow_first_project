@@ -1,34 +1,61 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { usePublicTeam } from "../../hooks/usePublicData";
-import { TeamCard } from "../../components/cards/TeamCard";
 import { Reveal } from "../../components/ui/Reveal";
-import { SectionHeading } from "../../components/ui/SectionHeading";
 
+// Team members as portrait columns. A member without a real photo gets a
+// neutral monogram, never a stock face.
 export function TeamPreview() {
   const { team } = usePublicTeam();
+  const shown = team.slice(0, 4);
+
   return (
-    <section className="border-t border-line bg-white py-14 sm:py-16 lg:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionHeading eyebrow="Our team" title="Meet the people behind the work" sub="The designers, developers and project leads responsible for planning and delivering your product." />
-        {team.length > 0 && (
-          <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-4 mt-8 [--bs-gutter-x:1rem] [--bs-gutter-y:1rem] sm:mt-10 lg:mt-12 lg:[--bs-gutter-x:1.25rem] lg:[--bs-gutter-y:1.25rem]">
-            {team.slice(0, 4).map((m, i) => (
-              <Reveal key={m.slug} delay={(i % 4) * 0.08} className="col"><TeamCard m={m} /></Reveal>
+    <section id="team" className="ely-section bg-white">
+      <div className="ely-container">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <Reveal>
+            <div className="max-w-2xl">
+              <p className="ely-eyebrow">Our team</p>
+              <h2 className="ely-h2 mt-5">Meet the people behind the work</h2>
+            </div>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <Link to="/team" className="ely-link">
+              Meet the full team <ArrowRight className="ely-link-arrow h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Reveal>
+        </div>
+
+        {shown.length > 0 ? (
+          <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-6">
+            {shown.map((m, i) => (
+              <li key={m.slug}>
+                <Reveal delay={i * 0.06}>
+                  <Link to={`/team/${m.slug}`} className="group block">
+                    <div className="ely-media aspect-[4/5]">
+                      {m.image ? (
+                        <img src={m.image} alt={`${m.name}, ${m.role}`} loading="lazy" className="object-cover object-[center_18%] transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none" />
+                      ) : (
+                        <div aria-hidden="true" className="flex h-full w-full items-center justify-center bg-[var(--color-surface-muted)] font-display text-4xl font-bold text-[var(--color-action)]">
+                          {m.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}
+                        </div>
+                      )}
+                    </div>
+                    <p className="mt-5 font-display text-lg font-bold text-[var(--color-heading)] transition-colors group-hover:text-[var(--color-action)]">{m.name}</p>
+                    <p className="mt-1 text-sm text-muted">{m.role}</p>
+                  </Link>
+                </Reveal>
+              </li>
             ))}
-          </div>
+          </ul>
+        ) : (
+          <Reveal delay={0.08}>
+            <div className="mt-12 border-y border-line py-12">
+              <p className="ely-h3">Team profiles coming soon</p>
+              <p className="ely-body mt-2">Profiles of the designers, developers and project leads will be published here.</p>
+            </div>
+          </Reveal>
         )}
-        {team.length === 0 && (
-          <div className="mt-8 rounded-lg border border-dashed border-line bg-white p-6 text-center sm:p-10 lg:mt-12 lg:p-14">
-            <p className="font-display text-lg font-bold text-charcoal">No team profiles published yet</p>
-            <p className="mt-1 text-sm text-muted">Team profiles will be listed here once they are published.</p>
-          </div>
-        )}
-        <Reveal className="mt-7 text-center lg:mt-10">
-          <Link to="/team" className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#cbd5e1] bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-brand hover:text-brand sm:w-auto">
-            Meet the Full Team <ArrowRight className="h-4 w-4" />
-          </Link>
-        </Reveal>
       </div>
     </section>
   );

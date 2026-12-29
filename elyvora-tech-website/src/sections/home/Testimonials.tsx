@@ -1,82 +1,86 @@
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { useReducedMotion } from "framer-motion";
 import { usePublicTestimonials } from "../../hooks/usePublicData";
 import { Reveal } from "../../components/ui/Reveal";
-import { SectionHeading } from "../../components/ui/SectionHeading";
 import { Stars } from "../../components/ui/Stars";
 import { cn } from "../../lib/cn";
 
+// Only approved testimonials from the API are shown. With none published,
+// an honest empty state is rendered instead of sample quotes.
 export function Testimonials() {
   const { testimonials } = usePublicTestimonials();
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const reduce = useReducedMotion();
-  const safeIdx = testimonials.length ? Math.min(idx, testimonials.length - 1) : 0;
+  const count = testimonials.length;
+  const safeIdx = count ? idx % count : 0;
+
   useEffect(() => {
-    if (paused || reduce || testimonials.length < 2) return;
-    const t = setInterval(() => setIdx((p) => (p + 1) % testimonials.length), 5000);
+    if (paused || reduce || count < 2) return;
+    const t = setInterval(() => setIdx((p) => (p + 1) % count), 6000);
     return () => clearInterval(t);
-  }, [paused, reduce, testimonials]);
+  }, [paused, reduce, count]);
 
   return (
-    <section className="bg-white py-14 sm:py-16 lg:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionHeading eyebrow="Client feedback" title="What clients say about working with us" sub="Published feedback from completed client work." />
-        <Reveal delay={0.1}>
-          <div
-            className="relative mx-auto mt-8 max-w-4xl overflow-hidden rounded-lg border border-line bg-white p-5 sm:mt-10 sm:p-8 lg:mt-12 lg:p-10"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-            onFocus={() => setPaused(true)}
-            onBlur={() => setPaused(false)}
-          >
-            <Quote aria-hidden="true" className="pointer-events-none absolute right-4 top-4 h-7 w-7 text-brand/15 sm:right-6 sm:top-6 sm:h-9 sm:w-9" />
-            <div className="relative grid">
-              {testimonials.map((t, i) => (
-                <motion.div
-                  key={`${t.name}-${i}`}
-                  initial={false}
-                  animate={{ opacity: i === safeIdx ? 1 : 0, x: reduce ? 0 : i === safeIdx ? 0 : 40 }}
-                  transition={{ duration: reduce ? 0 : 0.5 }}
-                  aria-hidden={i !== safeIdx}
-                  className={cn("col-start-1 row-start-1 min-w-0", i === safeIdx ? "pointer-events-auto" : "pointer-events-none invisible")}
-                >
-                  <Stars n={t.rating} />
-                  <p className="font-display mt-3 break-words pr-8 text-[15px] font-semibold leading-relaxed text-charcoal sm:mt-4 sm:pr-12 sm:text-lg lg:pr-16 lg:text-xl">"{t.review}"</p>
-                  <div className="mt-5 flex items-center gap-3 sm:gap-4 lg:mt-6">
-                    {t.image ? <img src={t.image} alt={t.name} className="h-11 w-11 shrink-0 rounded-full border border-line object-cover sm:h-12 sm:w-12 lg:h-[52px] lg:w-[52px]" /> : <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-brand-light text-sm font-bold text-brand sm:h-12 sm:w-12 lg:h-[52px] lg:w-[52px]">{t.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>}
-                    <div className="min-w-0">
-                      <p className="break-words text-[15px] font-bold text-charcoal">{t.name}</p>
-                      {(t.role || t.company) && <p className="text-[13px] text-muted">{[t.role, t.company].filter(Boolean).join(" · ")}</p>}
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
+    <section id="testimonials" className="ely-section ely-surface-muted">
+      <div className="ely-container">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-20">
+          <Reveal>
+            <div>
+              <p className="ely-eyebrow">Client feedback</p>
+              <h2 className="ely-h2 mt-5">What clients say about working with us</h2>
+              <p className="ely-body mt-5 max-w-md">Published feedback from completed client work.</p>
             </div>
-            {testimonials.length === 0 && (
-              <div className="relative py-4 text-center lg:py-6">
-                <p className="font-display text-lg font-bold text-charcoal">No testimonials yet</p>
-                <p className="mt-1 text-sm text-muted">Client feedback will be published here as projects complete.</p>
+          </Reveal>
+
+          <Reveal delay={0.08}>
+            {count === 0 ? (
+              <div className="relative rounded-[var(--radius-md)] border border-dashed border-[var(--color-border)] bg-white p-8 sm:p-12">
+                <Quote aria-hidden="true" className="h-9 w-9 text-[var(--color-action)]/40" />
+                <p className="ely-h3 mt-6">Client testimonials will appear here</p>
+                <p className="ely-body mt-3 max-w-md">Feedback is published once a client has approved it. We never display placeholder quotes.</p>
               </div>
-            )}
-            {testimonials.length > 1 && (
-            <div className="mt-6 flex items-center justify-between gap-3 border-t border-line pt-5 lg:mt-8 lg:pt-6">
-              <div className="flex flex-wrap gap-1">
-                {testimonials.map((_, i) => (
-                  <button type="button" key={i} onClick={() => setIdx(i)} aria-label={`Go to testimonial ${i + 1}`} aria-current={i === safeIdx} className="flex h-11 items-center px-1">
-                    <span className={cn("h-2 rounded-full transition-all", i === safeIdx ? "w-8 bg-brand" : "w-2 bg-grey hover:bg-brand-2")} />
-                  </button>
+            ) : (
+              <div
+                className="relative rounded-[var(--radius-md)] border border-line bg-white p-8 sm:p-12"
+                onMouseEnter={() => setPaused(true)}
+                onMouseLeave={() => setPaused(false)}
+                onFocus={() => setPaused(true)}
+                onBlur={() => setPaused(false)}
+                aria-roledescription="carousel"
+                aria-label="Client testimonials"
+              >
+                <Quote aria-hidden="true" className="h-9 w-9 text-[var(--color-action)]/40" />
+                {testimonials.map((t, i) => (
+                  <figure key={`${t.name}-${i}`} hidden={i !== safeIdx} className="mt-6">
+                    <blockquote className="font-display text-[1.2rem] leading-[1.6] text-[#2A3346] sm:text-[1.35rem]">“{t.review}”</blockquote>
+                    <figcaption className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-6">
+                      <span className="font-display font-bold text-[var(--color-heading)]">{t.name}</span>
+                      <span className="text-sm text-muted">{[t.role, t.company].filter(Boolean).join(", ")}</span>
+                      {t.rating > 0 && <Stars n={Math.round(t.rating)} className="text-[var(--color-action)]" />}
+                    </figcaption>
+                  </figure>
                 ))}
+                {count > 1 && (
+                  <div className="mt-8 flex items-center gap-3">
+                    <button type="button" aria-label="Previous testimonial" onClick={() => setIdx((p) => (p - 1 + count) % count)} className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] border border-line text-[var(--color-heading)] hover:border-[var(--color-action)] hover:text-[var(--color-action)]">
+                      <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                    </button>
+                    <button type="button" aria-label="Next testimonial" onClick={() => setIdx((p) => (p + 1) % count)} className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] border border-line text-[var(--color-heading)] hover:border-[var(--color-action)] hover:text-[var(--color-action)]">
+                      <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                    </button>
+                    <span className="ml-2 flex gap-1.5" aria-hidden="true">
+                      {testimonials.map((_, i) => (
+                        <span key={i} className={cn("h-1.5 rounded-full transition-all", i === safeIdx ? "w-6 bg-[var(--color-action)]" : "w-1.5 bg-[var(--color-border)]")} />
+                      ))}
+                    </span>
+                  </div>
+                )}
               </div>
-              <div className="flex gap-2">
-                <button type="button" disabled={testimonials.length < 2} onClick={() => setIdx((safeIdx - 1 + testimonials.length) % testimonials.length)} className="flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-white text-charcoal transition hover:border-brand hover:text-brand" aria-label="Previous testimonial"><ChevronLeft className="h-5 w-5" /></button>
-                <button type="button" disabled={testimonials.length < 2} onClick={() => setIdx((safeIdx + 1) % testimonials.length)} className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand text-white transition hover:bg-ink" aria-label="Next testimonial"><ChevronRight className="h-5 w-5" /></button>
-              </div>
-            </div>
             )}
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
