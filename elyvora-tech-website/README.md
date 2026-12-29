@@ -105,3 +105,18 @@ and rate limits.
   content.
 - Some homepage and About imagery is loaded from Pexels. Replace these with
   owned photography before launch.
+
+## Visual QA (this revision)
+
+`scripts/qa-screenshots.mjs` captures full-page and per-section screenshots
+with headless Chromium (`puppeteer-core` plus a Chromium binary via
+`CHROME_PATH`). Screenshots from this revision are in `qa-screenshots/`.
+
+Verified in this revision: type-check, production build, no horizontal
+overflow at 1440px and 390px for the homepage, and screenshots of the hero,
+services, stats band, process and footer areas.
+
+Not yet redesigned in this revision: Portfolio, Technologies, Team, Founder,
+Testimonials and Blog homepage sections, footer, and the dedicated pages
+(About, Services, Portfolio, Team, Careers, Blog, Contact). They keep the
+previous styling.

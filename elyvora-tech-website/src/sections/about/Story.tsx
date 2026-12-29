@@ -1,5 +1,4 @@
-import { Quote } from "lucide-react";
-import { IMAGES } from "../../data/images";
+
 import { Counter } from "../../components/ui/Counter";
 import { Reveal } from "../../components/ui/Reveal";
 import { SectionHeading } from "../../components/ui/SectionHeading";
@@ -43,13 +42,8 @@ export function Story() {
           </Reveal>
         </div>
         <Reveal delay={0.1}>
-          <div className="tilt-3d relative">
-            <img src={IMAGES.teamOffice} alt="Team members collaborating around a table" loading="lazy" className="aspect-[16/10] w-full rounded-2xl object-cover shadow-card sm:aspect-auto sm:h-[340px] lg:h-[420px]" />
-            <div className="absolute bottom-3 left-3 right-3 rounded-2xl border border-white/10 bg-ink/85 p-3.5 backdrop-blur sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-sm sm:p-5">
-              <Quote className="h-5 w-5 text-brand-glow lg:h-6 lg:w-6" />
-              <p className="mt-1.5 text-[13.5px] font-medium leading-relaxed text-white lg:mt-2 lg:text-sm">"We treat your product like our own company depends on it. Because our reputation does."</p>
-              <p className="mt-2 text-[12px] font-semibold text-grey lg:mt-3">The ElyvoraTech team</p>
-            </div>
+          <div className="ely-media aspect-[4/3] lg:aspect-[5/4]">
+            <img src="/images/elyvora-laptop-person.jpg" alt="Professional working on a laptop that displays the ElyvoraTech logo" width={1568} height={882} loading="lazy" className="object-cover" />
           </div>
         </Reveal>
       </div>

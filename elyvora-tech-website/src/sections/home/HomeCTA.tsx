@@ -3,46 +3,40 @@ import { ArrowRight, Check } from "lucide-react";
 import { Reveal } from "../../components/ui/Reveal";
 import { useQuote } from "../../components/layout/QuoteProvider";
 
-const points = ["Free initial consultation", "Honest estimate", "NDA available on request"];
+const points = ["Free initial consultation", "Honest, written estimate", "NDA available on request"];
 
 export function HomeCTA() {
   const { open } = useQuote();
 
   return (
-    <section className="bg-white py-14 sm:py-16 lg:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+    <section className="ely-section bg-white !pt-0">
+      <div className="ely-container">
         <Reveal>
-          <div className="grid gap-8 rounded-lg border border-[#d7e3f5] bg-[#eef3fb] px-6 py-8 sm:px-8 lg:grid-cols-[1fr_auto] lg:items-center lg:px-12 lg:py-12">
-            <div className="max-w-2xl">
-              <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand">Start a conversation</p>
-              <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
+          <div className="relative overflow-hidden rounded-[var(--radius-lg)] bg-[var(--color-heading)] px-7 py-12 text-white sm:px-12 sm:py-14 lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:px-16 lg:py-16">
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-[var(--color-accent-cyan)]" />
+            <div>
+              <p className="ely-eyebrow !text-[#8FB4FF]">Start a conversation</p>
+              <h2 className="mt-5 font-display text-[2rem] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[2.6rem]">
                 Tell us what you want to build.
               </h2>
-              <p className="mt-3 text-base leading-7 text-muted">
-                Share your idea, current system or business problem. We will reply with practical next steps, a clear scope and an honest estimate.
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-[#B9C3D6]">
+                Share your idea, current system or business problem. We reply with practical next steps, a clear scope and an honest estimate.
               </p>
-              <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-charcoal/80">
-                {points.map((point) => (
-                  <li key={point} className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-brand" aria-hidden="true" />
-                    {point}
+              <ul className="mt-7 flex flex-col gap-2.5 text-sm text-[#DCE3EF] sm:flex-row sm:flex-wrap sm:gap-x-7">
+                {points.map((p) => (
+                  <li key={p} className="flex items-center gap-2">
+                    <Check className="h-4 w-4 text-[var(--color-accent-cyan)]" aria-hidden="true" />
+                    {p}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <button
-                type="button"
-                onClick={open}
-                className="btn-primary inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold"
-              >
+            <div className="mt-10 flex flex-col gap-3 lg:mt-0">
+              <button type="button" onClick={open} className="ely-btn ely-btn-primary !min-h-12 justify-between px-6">
                 Get a quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
-              <Link
-                to="/contact"
-                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#b9cbe8] bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-brand hover:text-brand"
-              >
-                Contact us
+              <Link to="/contact" className="ely-btn !min-h-12 justify-between border border-white/25 px-6 text-white hover:border-white hover:bg-white/5">
+                Contact us <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
