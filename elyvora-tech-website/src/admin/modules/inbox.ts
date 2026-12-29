@@ -1,0 +1,103 @@
+import type { ModuleConfig } from "../types";
+
+export const applicationsConfig: ModuleConfig = {
+  module: "applications",
+  endpoint: "/api/admin/applications",
+  title: "Job Applications",
+  singular: "Application",
+  searchPlaceholder: "Search applications…",
+  emptyText: "No applications received yet.",
+  readonly: true,
+  statuses: ["New", "Reviewing", "In Progress", "Shortlisted", "Interview", "Selected", "Rejected"],
+  columns: [
+    { key: "name", label: "Applicant", render: "main", subKey: "email" },
+    { key: "job_title", label: "Applied For", render: "muted" },
+    { key: "created_at", label: "Date", render: "shortdate" },
+    { key: "status", label: "Status", render: "status" },
+  ],
+  fields: [
+    { name: "name", label: "Full Name", required: true, validate: "name", help: "Entered by the applicant under Full Name in the Apply Now form." },
+    { name: "email", label: "Email", type: "email", required: true, help: "Entered by the applicant under Email in the Apply Now form." },
+    { name: "phone", label: "Phone", type: "tel", validate: "phone", placeholder: "+92 300 1234567", help: "Entered by the applicant under Phone in the Apply Now form." },
+    { name: "job_title", label: "Job Title", help: "The exact position selected by the applicant on the Careers page." },
+    { name: "resume_url", label: "Portfolio Link", type: "url", span: 2, help: "Entered by the applicant under Portfolio Link in the Apply Now form." },
+    { name: "cover_letter", label: "Cover Letter", type: "textarea", span: 2, help: "Entered by the applicant under Cover Letter in the Apply Now form." },
+    { name: "status", label: "Status", type: "select", options: ["New", "Reviewing", "In Progress", "Shortlisted", "Interview", "Selected", "Rejected"], help: "Visible to the applicant on the apply page when they enter their email to check their application status." },
+  ],
+  viewFields: [
+    { key: "name", label: "Applicant" }, { key: "email", label: "Email" }, { key: "phone", label: "Phone" },
+    { key: "job_title", label: "Applied For" }, { key: "status", label: "Status" },
+    { key: "resume_url", label: "Portfolio Link" }, { key: "resume_file", label: "Resume" }, { key: "cover_letter", label: "Cover Letter" },
+    { key: "created_at", label: "Received" },
+  ],
+};
+
+export const messagesConfig: ModuleConfig = {
+  module: "messages",
+  endpoint: "/api/admin/messages",
+  title: "Contact Messages",
+  singular: "Message",
+  searchPlaceholder: "Search messages…",
+  emptyText: "No messages in the inbox.",
+  readonly: true,
+  statuses: ["New", "Read", "Replied"],
+  columns: [
+    { key: "name", label: "Full Name", render: "main", subKey: "email" },
+    { key: "service", label: "Service Needed" },
+    { key: "created_at", label: "Received", render: "shortdate" },
+    { key: "status", label: "Status", render: "status" },
+  ],
+  fields: [
+    { name: "name", label: "Full Name", required: true, validate: "name", help: "Entered by the visitor under Full Name in the Send us a message form on the Contact page." },
+    { name: "email", label: "Email", type: "email", required: true, help: "Entered by the visitor under Email in the Send us a message form on the Contact page." },
+    { name: "phone", label: "Phone", type: "tel", placeholder: "+92 300 1234567", help: "Entered by the visitor under Phone in the Send us a message form on the Contact page." },
+    { name: "company", label: "Company", help: "Entered by the visitor under Company in the Send us a message form on the Contact page." },
+    { name: "service", label: "Service Needed", span: 2, help: "Chosen by the visitor under Service Needed in the Send us a message form on the Contact page." },
+    { name: "budget", label: "Your Budget (PKR)", help: "Custom amount entered by the visitor himself under Your Budget (PKR) in the Send us a message form on the Contact page." },
+    { name: "message", label: "Message", type: "textarea", required: true, span: 2, help: "Entered by the visitor under Message in the Send us a message form on the Contact page." },
+    { name: "status", label: "Status", type: "select", options: ["New", "Read", "Replied"], help: "Not shown on the website. Used here to track the message." },
+  ],
+  viewFields: [
+    { key: "name", label: "Full Name" }, { key: "email", label: "Email" }, { key: "phone", label: "Phone" },
+    { key: "company", label: "Company" }, { key: "service", label: "Service Needed" }, { key: "budget", label: "Your Budget (PKR)" },
+    { key: "status", label: "Status" }, { key: "message", label: "Message" }, { key: "created_at", label: "Received" },
+  ],
+};
+
+export const quotesConfig: ModuleConfig = {
+  module: "quotes",
+  endpoint: "/api/admin/quotes",
+  title: "Quote Requests",
+  singular: "Quote Request",
+  searchPlaceholder: "Search quote requests…",
+  emptyText: "No quote requests yet.",
+  readonly: true,
+  statuses: ["New", "Pending", "Quoted", "Accepted", "Rejected"],
+  columns: [
+    { key: "name", label: "Full Name", render: "main", subKey: "email" },
+    { key: "service", label: "Required Service", render: "muted" },
+    { key: "budget", label: "Your Budget (PKR)", render: "muted" },
+    { key: "created_at", label: "Received", render: "shortdate" },
+    { key: "status", label: "Status", render: "status" },
+  ],
+  fields: [
+    { name: "name", label: "Full Name", required: true, validate: "name", help: "Entered by the visitor under Full Name in the Get a Quote form." },
+    { name: "email", label: "Email", type: "email", required: true, help: "Entered by the visitor under Email in the Get a Quote form." },
+    { name: "phone", label: "Phone", type: "tel", validate: "phone", placeholder: "+92 300 1234567", help: "Entered by the visitor under Phone in the Get a Quote form." },
+    { name: "company", label: "Company", help: "Entered by the visitor under Company in the Get a Quote form." },
+    { name: "project_type", label: "Project Type", help: "Chosen by the visitor under Project Type in the Get a Quote form." },
+    { name: "service", label: "Required Service", help: "Chosen by the visitor under Required Service in the Get a Quote form." },
+    { name: "budget", label: "Your Budget (PKR)", help: "Custom amount entered by the client himself under Your Budget (PKR) in the Get a Quote form." },
+    { name: "deadline", label: "Deadline", help: "Chosen by the visitor under Deadline in the Get a Quote form." },
+    { name: "message", label: "Project Details", type: "textarea", span: 2, help: "Entered by the visitor under Project Details in the Get a Quote form." },
+    { name: "attachment", label: "Attach Files", span: 2, help: "Chosen by the visitor under Attach Files in the Get a Quote form. Only the file count is saved, not the files themselves." },
+    { name: "status", label: "Status", type: "select", options: ["New", "Pending", "Quoted", "Accepted", "Rejected"], help: "Not shown on the website. Used here to track the quote request." },
+  ],
+  viewFields: [
+    { key: "name", label: "Full Name" }, { key: "email", label: "Email" }, { key: "phone", label: "Phone" },
+    { key: "company", label: "Company" }, { key: "project_type", label: "Project Type" },
+    { key: "service", label: "Required Service" }, { key: "budget", label: "Your Budget (PKR)" }, { key: "deadline", label: "Deadline" },
+    { key: "status", label: "Status" }, { key: "message", label: "Project Details" },
+    { key: "attachment", label: "Attach Files" }, { key: "created_at", label: "Received" },
+  ],
+};

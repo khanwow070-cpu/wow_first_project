@@ -1,0 +1,22 @@
+export type Project = {
+  slug: string;
+  name: string;
+  category: string;
+  description: string;
+  longDescription: string;
+  challenge: string;
+  solution: string;
+  features: string[];
+  image: string;
+  technologies: string[];
+  results: { value: string; label: string }[];
+  year: string;
+  client: string;
+  industry: string;
+  projectType: string;
+  duration: string;
+  liveUrl?: string;
+  githubUrl?: string;
+  demoUrl?: string;
+};
+export const projects: Project[] = [];

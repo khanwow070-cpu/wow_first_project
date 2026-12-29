@@ -1,0 +1,33 @@
+export const projectsTable = `
+  CREATE TABLE IF NOT EXISTS projects (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL DEFAULT '',
+    slug VARCHAR(180) NOT NULL DEFAULT '' UNIQUE,
+    category VARCHAR(120) NOT NULL DEFAULT 'Web',
+    industry VARCHAR(150) NULL,
+    project_type VARCHAR(150) NULL,
+    client VARCHAR(180) NOT NULL DEFAULT '',
+    year VARCHAR(10) NOT NULL DEFAULT '',
+    duration VARCHAR(80) NOT NULL DEFAULT 'Not specified',
+    status VARCHAR(50) NOT NULL DEFAULT 'Draft',
+    description TEXT NULL,
+    long_description LONGTEXT NULL,
+    challenge TEXT NULL,
+    solution TEXT NULL,
+    features JSON NULL,
+    image MEDIUMTEXT NULL,
+    technologies JSON NULL,
+    results JSON NULL,
+    live_url VARCHAR(1000) NULL,
+    github_url VARCHAR(1000) NULL,
+    demo_url VARCHAR(1000) NULL,
+    app_store_url VARCHAR(1000) NULL,
+    play_store_url VARCHAR(1000) NULL,
+    published BOOLEAN NOT NULL DEFAULT TRUE,
+    visibility VARCHAR(50) NOT NULL DEFAULT 'Published',
+    featured BOOLEAN NOT NULL DEFAULT FALSE,
+    display_order INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  )
+`;

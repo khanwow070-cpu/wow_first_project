@@ -1,0 +1,496 @@
+@import "bootstrap/dist/css/bootstrap.min.css" layer(bootstrap);
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink: #0B1020;
+  --color-ink-2: #10161e;
+  --color-ink-3: #161d27;
+  --color-ink-4: #1e2733;
+  --color-charcoal: #171b21;
+  --color-paper: #f5f7fa;
+  --color-paper-2: #eceff4;
+  --color-muted: #667085;
+  --color-muted-2: #5f6b7a;
+  --color-line: #e6eaf0;
+  --color-line-dark: #232c38;
+  --color-brand: #2563EB;
+  --color-brand-2: #3B82F6;
+  --color-accent: #22D3EE;
+  --color-grey: #C9CED6;
+  --color-brand-dark: #0B1020;
+  --color-brand-light: #eff4ff;
+  --color-brand-glow: #22D3EE;
+
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.05), 0 4px 16px -4px rgba(16, 24, 40, 0.08);
+  --shadow-card-hover: 0 2px 4px rgba(16, 24, 40, 0.06), 0 16px 40px -12px rgba(37, 99, 235, 0.18);
+  --shadow-dark-card: 0 8px 32px -8px rgba(0, 0, 0, 0.5);
+  --shadow-blue: 0 8px 24px -6px rgba(37, 99, 235, 0.45);
+
+  --animate-grid-pan: gridPan 24s linear infinite;
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-blink: blink 1.1s step-end infinite;
+}
+
+@keyframes gridPan {
+  from { background-position: 0 0; }
+  to { background-position: 80px 80px; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #ffffff;
+  color: var(--color-charcoal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.16);
+  color: #0b0f14;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f1f3f6; }
+::-webkit-scrollbar-thumb { background: #c3cbd6; border-radius: 8px; border: 2px solid #f1f3f6; }
+::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+
+/* Premium utilities */
+.font-display { font-family: var(--font-display); }
+
+.bg-grid-dark {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.bg-grid-light {
+  background-image:
+    linear-gradient(rgba(23, 27, 33, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 27, 33, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.text-balance { text-wrap: balance; }
+
+.mask-fade-x {
+  mask-image: linear-gradient(to right, black 0, black calc(100% - 28px), transparent 100%);
+}
+
+.hero-glow {
+  background:
+    radial-gradient(600px 320px at 18% 20%, rgba(37, 99, 235, 0.22), transparent 65%),
+    radial-gradient(520px 300px at 85% 15%, rgba(59, 130, 246, 0.14), transparent 65%),
+    radial-gradient(700px 420px at 60% 100%, rgba(37, 99, 235, 0.12), transparent 65%);
+}
+
+/* Transform, timing and hover tilt live in the motion layer below. */
+.card-lift:hover {
+  border-color: rgba(37, 99, 235, 0.4) !important;
+}
+
+.btn-primary {
+  background: var(--color-brand);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(16,24,40,.08), 0 8px 20px -10px rgba(37,99,235,.5);
+}
+.btn-primary:hover {
+  background: var(--color-brand-dark);
+  box-shadow: 0 2px 4px rgba(16,24,40,.1), 0 12px 26px -10px rgba(37,99,235,.55);
+}
+
+.btn-ghost-dark {
+  border: 1px solid rgba(255,255,255,.22);
+  color: #fff;
+}
+.btn-ghost-dark:hover {
+  border-color: rgba(255,255,255,.5);
+  background: rgba(255,255,255,.08);
+}
+
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -3px;
+  height: 2px; width: 0%;
+  background: var(--color-brand);
+  border-radius: 2px;
+  transition: width .3s ease;
+}
+.link-underline:hover::after, .link-underline.active::after { width: 100%; }
+
+.code-window {
+  background: linear-gradient(180deg, #111831 0%, #0B1020 100%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 32px 80px -24px rgba(0,0,0,.7), 0 0 0 1px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+.tick {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+input, select, textarea { outline: none; }
+input:focus, select:focus, textarea:focus {
+  border-color: var(--color-brand) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+.section-eyebrow.on-dark { color: #7aa5ff; }
+
+
+/* Slim dark scrollbar for the admin sidebar menu, so it blends with the
+   panel instead of showing the bright default Windows scrollbar. */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 99px;
+}
+
+/* Bootstrap grid helper. 1.25rem gutters (matches the gap-5 spacing used above) */
+.bs-g-5 {
+  --bs-gutter-x: 1.25rem;
+  --bs-gutter-y: 1.25rem;
+}
+
+/* ===== ElyvoraTech motion layer: subtle, premium 3D =====
+   Depth comes from a small lift, a restrained perspective tilt and
+   layered soft shadows. No mouse-follow, no spinning, no pulsing.
+   Tilt only applies on hover-capable fine pointers above mobile width. */
+:root{
+  --navy:#0B1020; --blue:#2563EB; --blue-2:#3B82F6; --cyan:#22D3EE; --grey:#C9CED6;
+  --ease-3d:cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft:cubic-bezier(0.33, 1, 0.68, 1);
+  --shadow-lift:0 1px 2px rgba(11,16,32,.05), 0 12px 28px -14px rgba(11,16,32,.22), 0 24px 48px -24px rgba(37,99,235,.28);
+  --shadow-lift-strong:0 1px 2px rgba(11,16,32,.06), 0 16px 36px -16px rgba(11,16,32,.26), 0 32px 64px -28px rgba(37,99,235,.34), inset 0 1px 0 rgba(255,255,255,.28);
+}
+html{ -webkit-text-size-adjust:100%; scroll-padding-top:84px; }
+button{ touch-action:manipulation; }
+a{ overflow-wrap:break-word; }
+body{ overflow-x:hidden; }
+img,video,svg{ max-width:100%; }
+h1,h2,h3{ text-wrap:balance; }
+p{ text-wrap:pretty; }
+:focus-visible{ outline:3px solid rgba(34,211,238,.65); outline-offset:2px; border-radius:6px; }
+
+/* Cards and panels: smooth lift with a barely-there tilt.
+   Children are NOT pushed on the Z axis, so text never separates
+   from its card or jitters during the transition. */
+.card-lift, .tilt-3d, .admin-card{
+  backface-visibility:hidden;
+  transition:transform .5s var(--ease-3d), box-shadow .5s var(--ease-soft), border-color .35s ease;
+}
+.admin-card{
+  background:#fff; border:1px solid var(--color-line); border-radius:18px;
+  box-shadow:0 1px 2px rgba(11,16,32,.05), 0 10px 26px -16px rgba(11,16,32,.20);
+}
+
+@media (hover:hover) and (pointer:fine) and (min-width:641px){
+  .card-lift:hover{
+    transform:perspective(1200px) translateY(-4px) rotateX(1.2deg);
+    box-shadow:var(--shadow-lift);
+  }
+  .tilt-3d:hover{
+    transform:perspective(1200px) translateY(-4px) rotateX(1.8deg) rotateY(-1.8deg);
+    box-shadow:var(--shadow-lift-strong);
+  }
+  .admin-card:hover{
+    transform:perspective(1200px) translateY(-3px) rotateX(1deg) rotateY(-1deg);
+    border-color:rgba(59,130,246,.45);
+    box-shadow:var(--shadow-lift);
+  }
+  .code-window:hover{ transform:translateY(-3px); }
+}
+
+/* Hero glow is a static gradient: it must not drift or rotate,
+   which previously made whole sections appear to wobble. */
+.hero-glow{ animation:none; }
+
+.code-window{
+  transition:transform .6s var(--ease-3d), box-shadow .6s var(--ease-soft);
+}
+
+/* Buttons: one-pixel rise on hover, a short soft press on active.
+   Scoped to real buttons so accordions and filter pills never shift. */
+.btn-primary, .btn-ghost-dark{
+  transition:transform .3s var(--ease-3d), box-shadow .3s var(--ease-soft), background-color .3s ease, border-color .3s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  .btn-primary:hover, .btn-ghost-dark:hover{ transform:translateY(-1px); }
+}
+.btn-primary:active, .btn-ghost-dark:active{
+  transform:translateY(1px) scale(.99);
+  transition-duration:.12s;
+}
+button:disabled{ opacity:.55; cursor:not-allowed; transform:none !important; box-shadow:none !important; }
+
+/* Gradient brand text + glow ring */
+.text-brand-gradient{
+  background:linear-gradient(92deg,var(--blue) 0%,var(--blue-2) 48%,var(--cyan) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.ring-brand-glow{ box-shadow:0 0 0 1px rgba(59,130,246,.32), 0 14px 36px -18px rgba(37,99,235,.42); }
+
+.admin-input{
+  width:100%; border:1px solid var(--color-line); border-radius:12px; background:#fff;
+  padding:.65rem .9rem; font-size:1rem; min-height:44px; color:var(--color-charcoal);
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+@media (min-width:640px){ .admin-input{ font-size:.925rem; } }
+.admin-input:focus{ border-color:var(--blue) !important; box-shadow:0 0 0 3px rgba(37,99,235,.15) !important; }
+
+/* Tables never break layout */
+table{ border-collapse:separate; border-spacing:0; }
+th{ white-space:nowrap; }
+td{ vertical-align:middle; }
+
+/* Modal entrance: gentle rise and settle, no flip */
+@keyframes modalIn{ from{ opacity:0; transform:translateY(10px) scale(.99);} to{ opacity:1; transform:translateY(0) scale(1);} }
+.modal-panel{ animation:modalIn .32s var(--ease-3d) both; }
+
+/* Floating depth for hero badges/chips: slow, small, straight up/down */
+@keyframes floatSoft{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-4px);} }
+.float-soft{ animation:floatSoft 7s ease-in-out infinite; }
+
+/* Touch and small screens: no tilt, no sticky hover lift */
+@media (max-width:640px), (hover:none){
+  .float-soft{ animation:none; }
+  .card-lift:hover, .tilt-3d:hover, .admin-card:hover, .code-window, .code-window:hover{
+    transform:none;
+  }
+  .btn-primary:hover, .btn-ghost-dark:hover{ transform:none; }
+}
+
+/* Reduced motion: everything settles instantly, nothing loops */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration:0.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;
+    scroll-behavior:auto !important;
+  }
+  .card-lift:hover, .tilt-3d:hover, .admin-card:hover,
+  .code-window, .code-window:hover,
+  .btn-primary:hover, .btn-ghost-dark:hover,
+  .btn-primary:active, .btn-ghost-dark:active,
+  .float-soft, .modal-panel{
+    transform:none; animation:none;
+  }
+}
+
+@media (min-width:1024px){ [style*="--stat-cols"]{ grid-template-columns:repeat(var(--stat-cols),minmax(0,1fr)); } }
+
+/* ===== Mobile and tablet overhaul (below lg only) =====
+   Desktop at lg and above is intentionally untouched. These rules
+   only compact spacing, stop sideways overflow and keep long lists
+   ordered on phones and tablets. */
+@media (max-width:1023px){
+  html,body{ overflow-x:clip; max-width:100%; }
+  body{ -webkit-tap-highlight-color:transparent; }
+  /* Long words, emails and URLs never push a card off screen. */
+  p,li,a,span,h1,h2,h3,h4{ overflow-wrap:break-word; }
+  /* Section rhythm: generous desktop padding becomes phone friendly. */
+  section{ scroll-margin-top:76px; }
+  /* Filter and chip rows wrap in order instead of messy scrollers. */
+  .mask-fade-x{ mask-image:none; }
+  /* Cards keep equal, tidy edges; no hover lift jump on touch. */
+  .card-lift,.tilt-3d{ will-change:auto; }
+  /* Footer content clears the floating WhatsApp button. */
+  footer{ padding-bottom:env(safe-area-inset-bottom); }
+}
+@media (max-width:639px){
+  /* Compact phone typography and rhythm. */
+  h1{ letter-spacing:-0.02em; }
+  ::-webkit-scrollbar{ width:0; height:0; }
+  /* Inputs stay 16px so iOS does not zoom the page on focus. */
+  input,select,textarea{ font-size:16px !important; }
+  /* Images and embeds never exceed the phone width. */
+  img,video,iframe{ max-width:100%; }
+  iframe{ width:100%; }
+}
+
+/* ===== Colour proportion and premium 3D refinement =====
+   Brand base stays navy/blue/cyan. Two tasteful tints only, used at
+   low proportion for depth: soft indigo and soft teal. Roughly
+   70% navy and white, 20% blue, 10% cyan and accent tints.
+   Layout is unchanged at every width; this layer is colour and
+   motion only, and motion is tamed on touch and small screens. */
+:root{
+  --accent-indigo:#6366F1;
+  --accent-teal:#14B8A6;
+  --shadow-lift:0 1px 2px rgba(11,16,32,.05), 0 14px 30px -14px rgba(11,16,32,.22), 0 26px 52px -26px rgba(99,102,241,.30);
+  --shadow-lift-strong:0 1px 2px rgba(11,16,32,.06), 0 18px 38px -16px rgba(11,16,32,.26), 0 34px 68px -30px rgba(37,99,235,.34), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.hero-glow{
+  background:
+    radial-gradient(620px 330px at 16% 18%, rgba(37,99,235,.20), transparent 65%),
+    radial-gradient(520px 300px at 86% 14%, rgba(99,102,241,.13), transparent 65%),
+    radial-gradient(560px 320px at 62% 104%, rgba(20,184,166,.10), transparent 65%),
+    radial-gradient(420px 240px at 92% 88%, rgba(34,211,238,.10), transparent 65%);
+}
+.text-brand-gradient{
+  background:linear-gradient(92deg,var(--blue) 0%,var(--accent-indigo) 46%,var(--cyan) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.section-eyebrow{ color:var(--blue); }
+.section-eyebrow.on-dark{ color:#8FB6FF; }
+.btn-primary{
+  background:linear-gradient(120deg,var(--blue) 0%,#1D4ED8 58%,var(--accent-indigo) 130%);
+}
+.btn-primary:hover{
+  background:linear-gradient(120deg,#1D4ED8 0%,var(--navy) 120%);
+}
+.ring-brand-glow{ box-shadow:0 0 0 1px rgba(99,102,241,.28), 0 14px 36px -18px rgba(37,99,235,.42); }
+
+/* Smoother premium 3D: origin at the base, one restrained tilt,
+   layered shadow, no child separation, no jitter. */
+.card-lift,.tilt-3d,.admin-card{
+  transform-origin:center 85%;
+  transition:transform .55s var(--ease-3d), box-shadow .55s var(--ease-soft), border-color .35s ease;
+}
+@media (hover:hover) and (pointer:fine) and (min-width:641px){
+  .card-lift:hover{
+    transform:perspective(1100px) translateY(-5px) rotateX(2deg);
+    border-color:rgba(99,102,241,.42) !important;
+    box-shadow:var(--shadow-lift);
+  }
+  .tilt-3d:hover{
+    transform:perspective(1100px) translateY(-5px) rotateX(2.4deg) rotateY(-2deg);
+    box-shadow:var(--shadow-lift-strong);
+  }
+  .admin-card:hover{
+    transform:perspective(1100px) translateY(-3px) rotateX(1.2deg) rotateY(-1.2deg);
+  }
+}
+/* Touch press feedback replaces hover tilt on phones. */
+@media (hover:none){
+  .card-lift:active,.tilt-3d:active{ transform:scale(.992); transition-duration:.15s; }
+}
+@media (max-width:640px){
+  .card-lift:hover,.tilt-3d:hover,.admin-card:hover{ transform:none; }
+  .float-soft{ animation:none; }
+}
+
+/* ===== Human agency home page =====
+   The home page uses flat colour, ordinary borders and light shadows.
+   Blue is reserved for links, buttons and small labels. No glow,
+   gradient headline, orbit decoration or card tilt below the header. */
+.home-page .section-eyebrow{
+  letter-spacing:.08em;
+  font-size:13px;
+  font-weight:600;
+  text-transform:uppercase;
+}
+.home-page .card-lift,
+.home-page .tilt-3d{
+  transition:border-color .2s ease, background-color .2s ease;
+}
+.home-page .card-lift:hover,
+.home-page .tilt-3d:hover,
+.home-page .card-lift:active,
+.home-page .tilt-3d:active{
+  transform:none;
+  box-shadow:none;
+}
+.home-page .shadow-card{
+  box-shadow:0 1px 2px rgba(11,16,32,.04);
+}
+.btn-primary{
+  background:var(--blue);
+  box-shadow:none;
+}
+.btn-primary:hover{
+  background:var(--navy);
+  box-shadow:none;
+}
+
+/* ===== Final sober colour scheme + mobile chip scrollers =====
+   Human agency palette site-wide: white/paper ground, navy text,
+   brand blue for buttons, links and small labels only. */
+.chip-scroller{
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+}
+.chip-scroller::-webkit-scrollbar{ display:none; }
+@media (max-width:639px){
+  .chip-scroller{
+    mask-image:linear-gradient(to right, black 0, black calc(100% - 24px), transparent 100%);
+  }
+}
+.hero-glow{ background:none; }
+.bg-grid-dark{ background-image:none; }
+.text-brand-gradient{ background:none; color:var(--blue); -webkit-text-fill-color:var(--blue); }
+.section-eyebrow{ letter-spacing:.08em; font-size:13px; font-weight:600; }
+.shadow-blue{ box-shadow:none; }
+
+/* ===== Design tokens (single source for the redesign) =====
+   Colours are taken from the ElyvoraTech brand values in the original
+   project (see @theme above). Use these variables in new components
+   instead of hard-coded hex values. */
+:root{
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F5F7FA;
+  --color-heading: #0B1020;
+  --color-action: #2563EB;
+  --color-action-hover: #1D4ED8;
+  --color-highlight: #3B82F6;
+  --color-accent-cyan: #22D3EE;
+  --color-border: #C9CED6;
+  --color-border-soft: #E6EAF0;
+
+  --space-section: clamp(3.5rem, 7vw, 6rem);
+  --container-max: 80rem;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-soft: 0 1px 2px rgba(11,16,32,.04), 0 6px 20px -12px rgba(11,16,32,.12);
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --ease-standard: cubic-bezier(.22,1,.36,1);
+}
