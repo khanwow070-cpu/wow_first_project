@@ -1,6 +1,6 @@
 {
-  "base": "http://localhost:5173",
-  "generatedAt": "2026-12-30T15:56:19.372Z",
+  "base": "http://127.0.0.1:4173",
+  "generatedAt": "2026-12-30T17:33:10.960Z",
   "results": [
     {
       "viewport": "1920x1080",
@@ -10,8 +10,22 @@
       "title": "ElyvoraTech. Software House | Web, Mobile, AI & Cloud",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 37,
-      "unexpectedErrors": []
+      "consoleErrors": 25,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1920x1080",
@@ -21,8 +35,13 @@
       "title": "About Us. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 12,
-      "unexpectedErrors": []
+      "consoleErrors": 8,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1920x1080",
@@ -32,8 +51,10 @@
       "title": "Services. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 3,
-      "unexpectedErrors": []
+      "consoleErrors": 2,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1920x1080",
@@ -43,8 +64,11 @@
       "title": "Services. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 5,
-      "unexpectedErrors": []
+      "consoleErrors": 4,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1920x1080",
@@ -54,8 +78,13 @@
       "title": "Portfolio. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 12,
-      "unexpectedErrors": []
+      "consoleErrors": 8,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1920x1080",
@@ -66,7 +95,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1920x1080",
@@ -77,7 +108,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1920x1080",
@@ -88,7 +121,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 4,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1920x1080",
@@ -99,7 +135,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1920x1080",
@@ -110,7 +148,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1920x1080",
@@ -121,7 +161,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1920x1080",
@@ -131,8 +173,10 @@
       "title": "Careers. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 3,
-      "unexpectedErrors": []
+      "consoleErrors": 2,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1920x1080",
@@ -143,7 +187,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1920x1080",
@@ -154,7 +200,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1920x1080",
@@ -165,7 +213,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 3,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1920x1080",
@@ -208,8 +259,22 @@
       "title": "ElyvoraTech. Software House | Web, Mobile, AI & Cloud",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 37,
-      "unexpectedErrors": []
+      "consoleErrors": 25,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1600x900",
@@ -219,8 +284,13 @@
       "title": "About Us. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 11,
-      "unexpectedErrors": []
+      "consoleErrors": 8,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1600x900",
@@ -231,7 +301,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1600x900",
@@ -241,8 +313,11 @@
       "title": "Services. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 5,
-      "unexpectedErrors": []
+      "consoleErrors": 4,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1600x900",
@@ -252,8 +327,13 @@
       "title": "Portfolio. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 9,
-      "unexpectedErrors": []
+      "consoleErrors": 8,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1600x900",
@@ -264,7 +344,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1600x900",
@@ -275,7 +357,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1600x900",
@@ -286,7 +370,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 4,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1600x900",
@@ -297,7 +384,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1600x900",
@@ -308,7 +397,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1600x900",
@@ -319,7 +410,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1600x900",
@@ -330,7 +423,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1600x900",
@@ -341,7 +436,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1600x900",
@@ -352,7 +449,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1600x900",
@@ -363,7 +462,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 3,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1600x900",
@@ -406,8 +508,22 @@
       "title": "ElyvoraTech. Software House | Web, Mobile, AI & Cloud",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 37,
-      "unexpectedErrors": []
+      "consoleErrors": 25,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1440x900",
@@ -417,8 +533,13 @@
       "title": "About Us. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 12,
-      "unexpectedErrors": []
+      "consoleErrors": 8,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1440x900",
@@ -429,7 +550,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1440x900",
@@ -439,8 +562,11 @@
       "title": "Services. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 6,
-      "unexpectedErrors": []
+      "consoleErrors": 4,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1440x900",
@@ -450,8 +576,13 @@
       "title": "Portfolio. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 12,
-      "unexpectedErrors": []
+      "consoleErrors": 8,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1440x900",
@@ -462,7 +593,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1440x900",
@@ -472,8 +605,10 @@
       "title": "Technologies. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 3,
-      "unexpectedErrors": []
+      "consoleErrors": 2,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1440x900",
@@ -484,7 +619,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 4,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1440x900",
@@ -495,7 +633,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1440x900",
@@ -506,7 +646,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1440x900",
@@ -517,7 +659,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1440x900",
@@ -528,7 +672,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1440x900",
@@ -539,7 +685,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1440x900",
@@ -550,7 +698,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1440x900",
@@ -561,7 +711,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 3,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1440x900",
@@ -604,8 +757,22 @@
       "title": "ElyvoraTech. Software House | Web, Mobile, AI & Cloud",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 37,
-      "unexpectedErrors": []
+      "consoleErrors": 25,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1366x768",
@@ -615,8 +782,13 @@
       "title": "About Us. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 12,
-      "unexpectedErrors": []
+      "consoleErrors": 8,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1366x768",
@@ -627,7 +799,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1366x768",
@@ -637,8 +811,11 @@
       "title": "Services. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 6,
-      "unexpectedErrors": []
+      "consoleErrors": 4,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1366x768",
@@ -648,8 +825,13 @@
       "title": "Portfolio. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 10,
-      "unexpectedErrors": []
+      "consoleErrors": 8,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1366x768",
@@ -660,7 +842,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1366x768",
@@ -670,8 +854,10 @@
       "title": "Technologies. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 3,
-      "unexpectedErrors": []
+      "consoleErrors": 2,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1366x768",
@@ -682,7 +868,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 4,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1366x768",
@@ -693,7 +882,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1366x768",
@@ -704,7 +895,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1366x768",
@@ -715,7 +908,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1366x768",
@@ -726,7 +921,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1366x768",
@@ -737,7 +934,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1366x768",
@@ -748,7 +947,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1366x768",
@@ -759,7 +960,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 3,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1366x768",
@@ -802,8 +1006,22 @@
       "title": "ElyvoraTech. Software House | Web, Mobile, AI & Cloud",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 35,
-      "unexpectedErrors": []
+      "consoleErrors": 25,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1024x768",
@@ -813,8 +1031,13 @@
       "title": "About Us. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 12,
-      "unexpectedErrors": []
+      "consoleErrors": 8,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1024x768",
@@ -824,8 +1047,10 @@
       "title": "Services. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 3,
-      "unexpectedErrors": []
+      "consoleErrors": 2,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1024x768",
@@ -836,7 +1061,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 4,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1024x768",
@@ -846,8 +1074,13 @@
       "title": "Portfolio. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 12,
-      "unexpectedErrors": []
+      "consoleErrors": 8,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1024x768",
@@ -858,7 +1091,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1024x768",
@@ -869,7 +1104,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1024x768",
@@ -880,7 +1117,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 4,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1024x768",
@@ -891,7 +1131,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1024x768",
@@ -902,7 +1144,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1024x768",
@@ -913,7 +1157,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1024x768",
@@ -924,7 +1170,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1024x768",
@@ -935,7 +1183,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1024x768",
@@ -946,7 +1196,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1024x768",
@@ -957,7 +1209,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 3,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "1024x768",
@@ -1000,8 +1255,22 @@
       "title": "ElyvoraTech. Software House | Web, Mobile, AI & Cloud",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 36,
-      "unexpectedErrors": []
+      "consoleErrors": 25,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "768x1024",
@@ -1011,8 +1280,13 @@
       "title": "About Us. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 10,
-      "unexpectedErrors": []
+      "consoleErrors": 8,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "768x1024",
@@ -1023,7 +1297,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "768x1024",
@@ -1034,7 +1310,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 4,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "768x1024",
@@ -1044,8 +1323,13 @@
       "title": "Portfolio. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 12,
-      "unexpectedErrors": []
+      "consoleErrors": 8,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "768x1024",
@@ -1056,7 +1340,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "768x1024",
@@ -1067,7 +1353,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "768x1024",
@@ -1078,7 +1366,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 4,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "768x1024",
@@ -1089,7 +1380,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "768x1024",
@@ -1100,7 +1393,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "768x1024",
@@ -1111,7 +1406,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "768x1024",
@@ -1122,7 +1419,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "768x1024",
@@ -1133,7 +1432,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "768x1024",
@@ -1144,7 +1445,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "768x1024",
@@ -1155,7 +1458,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 3,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "768x1024",
@@ -1198,8 +1504,22 @@
       "title": "ElyvoraTech. Software House | Web, Mobile, AI & Cloud",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 36,
-      "unexpectedErrors": []
+      "consoleErrors": 25,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "430x932",
@@ -1209,8 +1529,13 @@
       "title": "About Us. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 11,
-      "unexpectedErrors": []
+      "consoleErrors": 8,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "430x932",
@@ -1220,8 +1545,10 @@
       "title": "Services. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 3,
-      "unexpectedErrors": []
+      "consoleErrors": 2,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "430x932",
@@ -1232,7 +1559,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 4,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "430x932",
@@ -1242,8 +1572,13 @@
       "title": "Portfolio. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 11,
-      "unexpectedErrors": []
+      "consoleErrors": 8,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "430x932",
@@ -1254,7 +1589,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "430x932",
@@ -1265,7 +1602,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "430x932",
@@ -1275,8 +1614,11 @@
       "title": "Technologies. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 5,
-      "unexpectedErrors": []
+      "consoleErrors": 4,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "430x932",
@@ -1287,7 +1629,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "430x932",
@@ -1298,7 +1642,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "430x932",
@@ -1309,7 +1655,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "430x932",
@@ -1320,7 +1668,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "430x932",
@@ -1331,7 +1681,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "430x932",
@@ -1342,7 +1694,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "430x932",
@@ -1353,7 +1707,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 3,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "430x932",
@@ -1396,8 +1753,22 @@
       "title": "ElyvoraTech. Software House | Web, Mobile, AI & Cloud",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 37,
-      "unexpectedErrors": []
+      "consoleErrors": 25,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "390x844",
@@ -1407,8 +1778,13 @@
       "title": "About Us. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 11,
-      "unexpectedErrors": []
+      "consoleErrors": 8,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "390x844",
@@ -1419,7 +1795,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "390x844",
@@ -1429,8 +1807,11 @@
       "title": "Services. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 6,
-      "unexpectedErrors": []
+      "consoleErrors": 4,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "390x844",
@@ -1440,8 +1821,13 @@
       "title": "Portfolio. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 12,
-      "unexpectedErrors": []
+      "consoleErrors": 8,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "390x844",
@@ -1452,7 +1838,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "390x844",
@@ -1463,7 +1851,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "390x844",
@@ -1474,7 +1864,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 4,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "390x844",
@@ -1485,7 +1878,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "390x844",
@@ -1496,7 +1891,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "390x844",
@@ -1507,7 +1904,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "390x844",
@@ -1518,7 +1917,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "390x844",
@@ -1529,7 +1930,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "390x844",
@@ -1540,7 +1943,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "390x844",
@@ -1551,7 +1956,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 3,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "390x844",
@@ -1594,8 +2002,22 @@
       "title": "ElyvoraTech. Software House | Web, Mobile, AI & Cloud",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 37,
-      "unexpectedErrors": []
+      "consoleErrors": 25,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "375x812",
@@ -1605,8 +2027,13 @@
       "title": "About Us. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 12,
-      "unexpectedErrors": []
+      "consoleErrors": 8,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "375x812",
@@ -1616,8 +2043,10 @@
       "title": "Services. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 3,
-      "unexpectedErrors": []
+      "consoleErrors": 2,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "375x812",
@@ -1628,7 +2057,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 4,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "375x812",
@@ -1638,8 +2070,13 @@
       "title": "Portfolio. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 12,
-      "unexpectedErrors": []
+      "consoleErrors": 8,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "375x812",
@@ -1650,7 +2087,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "375x812",
@@ -1660,8 +2099,10 @@
       "title": "Technologies. ElyvoraTech",
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
-      "consoleErrors": 3,
-      "unexpectedErrors": []
+      "consoleErrors": 2,
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "375x812",
@@ -1672,7 +2113,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 4,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "375x812",
@@ -1683,7 +2127,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "375x812",
@@ -1694,7 +2140,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "375x812",
@@ -1705,7 +2153,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "375x812",
@@ -1716,7 +2166,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "375x812",
@@ -1727,7 +2179,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "375x812",
@@ -1738,7 +2192,9 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 2,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "375x812",
@@ -1749,7 +2205,10 @@
       "horizontalOverflowPx": 0,
       "invisibleAfterScroll": 0,
       "consoleErrors": 3,
-      "unexpectedErrors": []
+      "unexpectedErrors": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
     },
     {
       "viewport": "375x812",

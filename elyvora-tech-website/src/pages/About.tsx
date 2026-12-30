@@ -50,7 +50,7 @@ export default function About() {
           <Reveal delay={0.1}>
             <figure>
               <div className="ely-media aspect-[4/3] lg:aspect-[5/4]">
-                <img src="/images/elyvora-laptop-person.jpg" alt="A person working on a laptop that displays the ElyvoraTech logo" width={1568} height={882} className="object-cover" />
+                <img src="/images/elyvora-laptop-person-900.webp" srcSet="/images/elyvora-laptop-person-900.webp 900w, /images/elyvora-laptop-person-1600.webp 1600w" sizes="(min-width: 1024px) 46vw, 92vw" alt="A person working on a laptop that displays the ElyvoraTech logo" width={1600} height={900} loading="lazy" decoding="async" className="object-cover" />
               </div>
             </figure>
           </Reveal>

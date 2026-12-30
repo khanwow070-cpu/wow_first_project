@@ -17,7 +17,7 @@ PASS  footer social links (none configured in Settings)  (0 external links rende
 PASS  quote dialog opens from header
 PASS  contact form renders
 PASS  contact rejects invalid name  (Full Name can contain letters and spaces only.)
-PASS  contact shows a clear message when the API is unreachable  (We could not reach our server just now. Please check your connection and try again.)
+PASS  contact shows a clear message when the API fails  (Could not save your message. Please try again.)
 PASS  contact submit re-enables after failure
 PASS  portfolio category filter toggles  (chips=9)
 PASS  services search filters the list  (2 match)
@@ -26,4 +26,3 @@ PASS  admin login screen reachable at /admin
 PASS  no uncaught page errors on /about
 
 26/26 functional checks passed.
-ALLDONE

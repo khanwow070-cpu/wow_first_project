@@ -180,7 +180,7 @@ qa-screenshots/             QA screenshots and report for the redesigned site
   are unchanged and remain the master artwork.
 - Build output: the entry chunk is about 423 kB (139 kB gzipped). Public CSS is about
   106 kB (24 kB gzipped), including the self-hosted font-face rules.
-- **Known dependency advisories** (`npm audit --omit=dev`): `mysql2`, `nodemailer`,
-  `react-router` and `semver`. These are existing backend and router dependencies.
-  Their versions were left unchanged on purpose; upgrading them is a separate task
-  that should be tested against MySQL.
+- **Dependencies:** production `npm audit` is clean (it reported 5 advisories
+  before). `mysql2` ^3.27.0, `nodemailer` ^11.4.1 (major upgrade),
+  `react-router-dom` ^7.18.8 and `vite` 7.3.8 were upgraded for this reason. The
+  upgraded backend packages are not yet tested against MySQL. See `QA_REPORT.md`.

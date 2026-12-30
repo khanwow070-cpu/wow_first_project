@@ -57,9 +57,11 @@ export function Hero() {
             <div className="ely-media aspect-[4/3] shadow-[0_30px_60px_-30px_rgba(11,16,32,0.35)] lg:aspect-[5/4]">
               <img
                 src={IMAGES.laptopPerson}
+                srcSet={IMAGES.laptopPersonSrcSet}
+                sizes="(min-width: 1024px) 46vw, 92vw"
                 alt="A professional working on a laptop that displays the ElyvoraTech logo"
-                width={1568}
-                height={1176}
+                width={1400}
+                height={1050}
                 fetchPriority="high"
                 className="object-[60%_center]"
               />

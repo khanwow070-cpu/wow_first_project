@@ -24,8 +24,8 @@ in this environment (see section 7).
 | Mobile sticky header under real wheel scrolling (390 px; home, services, contact) | Header stays at `top: 0`, `position: fixed` at every sample. The mobile menu opens and closes. |
 | Visual review, desktop 1440 and mobile 390, all 18 routes | Reviewed as contact sheets. Typography, spacing, hierarchy, empty states, footers and navigation states are consistent. |
 | Images referenced in code exist in the package; no remote image URLs | All present. The one unmatched string was a false positive. |
-| Fonts | Self-hosted. The browser loads Inter and Manrope from the bundle. No third-party requests (only localhost). |
-| Backend preservation | `server/`, `package.json` and `.env.example` are byte-identical to the original ZIP. The database schema and seeds are unchanged. |
+| Fonts | Self-hosted via Fontsource (Inter, Manrope, JetBrains Mono). No third-party font requests. |
+| Backend preservation | `server/` and `.env.example` are byte-identical to the original ZIP. The database schema and seeds are unchanged. `package.json` changed only for dependency upgrades (see QA_REPORT.md section 6). |
 
 ## 3. Issues found and fixed in this pass
 
@@ -98,10 +98,11 @@ in this environment (see section 7).
   duplicate suppression, rate limits, admin login and admin data have not been run.
   The client-side validation and loading states were tested only against the
   unreachable-server path.
-- **Dependency advisories** (`npm audit --omit=dev`): `mysql2` (high),
-  `nodemailer` (high), `react-router` 7.0.0–7.18.4 (high), `semver` (moderate).
-  These are existing dependencies. Upgrading them changes the backend contract's
-  dependencies, so it was not done in this pass. Test the upgrade against MySQL.
+- **Dependency upgrades (audit-driven, not MySQL-tested).** `npm audit --omit=dev`
+  reported 5 advisories. They are fixed by `mysql2` ^3.27.0, `nodemailer` ^11.4.1
+  (major upgrade), `react-router-dom` ^7.18.8 and a pinned `vite` 7.3.8. The
+  production audit is now clean. The `mysql2` and `nodemailer` upgrades still need
+  testing against MySQL and a live SMTP server. See QA_REPORT.md section 6.
 
 **Content gaps (by design)**
 
@@ -135,8 +136,7 @@ in this environment (see section 7).
 1. Start MySQL. Run `npm run api`. Test `POST /api/public/contact` and
    `POST /api/public/quotes` for validation, success, duplicate suppression and rate
    limiting. Test admin login and the admin data screens.
-2. Decide on the `mysql2`, `nodemailer` and `react-router` upgrades, and test them
-   against the database.
+2. Test the upgraded `mysql2` and `nodemailer` 11 paths against the database and SMTP.
 3. Add real projects, testimonials, blog posts and job openings through the admin.
    Re-run `scripts/qa-routes.mjs` and `scripts/qa-functional.mjs`.
 4. Optional: add a lint script, convert the hero and About photos to WebP/AVIF,

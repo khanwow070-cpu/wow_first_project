@@ -5,7 +5,11 @@ import { Navbar, Footer, QuoteProvider } from "./components/layout/index";
 import { ScrollToTop, WhatsAppButton } from "./components/ui/index";
 import { usePageTitle } from "./hooks/usePageTitle";
 
-const Home = lazy(() => import("./pages/Home"));
+// Home is the landing page. Its chunk starts downloading as soon as this module
+// evaluates, in parallel with the entry, so the first paint of its H1 is not
+// delayed by a request that only starts after the app has rendered.
+const homeModule = import("./pages/Home");
+const Home = lazy(() => homeModule);
 const About = lazy(() => import("./pages/About"));
 const Services = lazy(() => import("./pages/Services"));
 const Portfolio = lazy(() => import("./pages/Portfolio"));
