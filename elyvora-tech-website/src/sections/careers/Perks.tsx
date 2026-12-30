@@ -1,28 +1,32 @@
 import { perks } from "../../data/careers";
 import { DynIcon } from "../../components/ui/icons";
 import { Reveal } from "../../components/ui/Reveal";
-import { SectionHeading } from "../../components/ui/SectionHeading";
 
+// Working here, from the published careers data. Shown as a dark band.
 export function LifeBand() {
   return (
-    <section className="bg-white py-10 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid items-center gap-6 sm:gap-10">
+    <section className="ely-section ely-dark">
+      <div className="ely-container grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
+        <Reveal>
           <div>
-            <SectionHeading align="left" eyebrow="Life at ElyvoraTech" title="Working with ElyvoraTech" sub="We want work here to feel clear, kind and worthwhile." />
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-7 sm:gap-4">
-              {perks.map((p, i) => (
-                <Reveal key={p.title} delay={i * 0.07}>
-                  <div className="card-lift h-full rounded-2xl border border-line bg-paper p-3.5 sm:p-5">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-white sm:h-10 sm:w-10"><DynIcon name={p.icon} className="h-5 w-5" /></span>
-                    <h3 className="font-display mt-2.5 break-words text-[13.5px] font-bold leading-snug text-charcoal sm:mt-3 sm:text-[15px]">{p.title}</h3>
-                    <p className="mt-1 line-clamp-4 text-[12px] leading-relaxed text-muted sm:line-clamp-none sm:text-[13px]">{p.text}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <p className="ely-eyebrow">Life at ElyvoraTech</p>
+            <h2 className="ely-h2 mt-5">Working with ElyvoraTech</h2>
+            <p className="mt-5 max-w-sm text-[1rem] leading-relaxed text-[#C9D2E3]">We want work here to feel clear, kind and worthwhile.</p>
           </div>
-        </div>
+        </Reveal>
+        <ol className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+          {perks.map((p, i) => (
+            <li key={p.title}>
+              <Reveal delay={(i % 2) * 0.06}>
+                <div className="border-t border-white/15 pt-6">
+                  <DynIcon name={p.icon} className="h-5 w-5 text-[var(--color-accent-cyan)]" />
+                  <h3 className="font-display mt-5 text-[1.1rem] font-bold text-white">{p.title}</h3>
+                  <p className="mt-2 text-[0.93rem] leading-relaxed text-[#C9D2E3]">{p.text}</p>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

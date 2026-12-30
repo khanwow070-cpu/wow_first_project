@@ -1,12 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ArrowRight, Clock3, CalendarDays } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { blogCategories } from "../data/blog";
 import { usePublicBlog } from "../hooks/usePublicData";
-import { PageHero, CTASection } from "../components/layout/index";
-import { Reveal, ChipScroller, SearchField, chipClass } from "../components/ui/index";
-import { BlogCard } from "../components/cards/BlogCard";
+import { CTASection } from "../components/layout/index";
+import { Reveal, SearchField } from "../components/ui/index";
 
 export default function BlogPage() {
   const { blogPosts } = usePublicBlog();
@@ -14,7 +12,6 @@ export default function BlogPage() {
   const [cat, setCat] = useState("All");
   const location = useLocation();
   const navigate = useNavigate();
-  const reduce = useReducedMotion();
 
   // Legacy links (/blog#post-slug) go to the dedicated article page.
   useEffect(() => {
@@ -22,49 +19,49 @@ export default function BlogPage() {
     if (slug && blogPosts.some((p) => p.slug === slug)) navigate(`/blog/${slug}`, { replace: true });
   }, [location.hash, blogPosts, navigate]);
 
-  const featured = blogPosts.filter((p) => p.featured)[0];
-  const filtered = useMemo(() => {
-    return blogPosts.filter((p) => {
-      // The featured article already shows large above the grid.
-      if (!q && cat === "All" && featured && p.slug === featured.slug) return false;
-      const matchCat = cat === "All" || p.category === cat;
-      const matchQ = q.trim() === "" || (p.title + p.excerpt + p.category).toLowerCase().includes(q.toLowerCase());
-      return matchCat && matchQ;
-    });
-  }, [q, cat, blogPosts, featured]);
+  const featured = blogPosts.find((p) => p.featured);
+  const showFeatured = !!featured && !q && cat === "All";
+  const filtered = useMemo(() => blogPosts.filter((p) => {
+    // The featured article already shows large above the list.
+    if (showFeatured && featured && p.slug === featured.slug) return false;
+    const matchCat = cat === "All" || p.category === cat;
+    const matchQ = q.trim() === "" || (p.title + p.excerpt + p.category).toLowerCase().includes(q.toLowerCase());
+    return matchCat && matchQ;
+  }), [q, cat, blogPosts, featured, showFeatured]);
 
   return (
     <>
-      <PageHero
-        eyebrow="Blog"
-        title="Insights from the ElyvoraTech team."
-        sub="Practical guides on web, mobile, AI, security, video, design and branding. Click any article to read it in full."
-      >
-        <SearchField id="blog-search" label="Search articles" placeholder="Search articles. Try React, AI, security" value={q} onChange={setQ} className="mt-5 sm:mt-7" />
-      </PageHero>
+      <section className="border-b border-line bg-white pb-14 pt-14 sm:pb-20 sm:pt-20">
+        <div className="ely-container grid gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:items-end lg:gap-16">
+          <div>
+            <p className="ely-eyebrow">Blog</p>
+            <h1 className="ely-h1 mt-5">Practical notes from the ElyvoraTech team.</h1>
+          </div>
+          <div>
+            <p className="ely-lead">Guides on web, mobile, AI, security, video, design and branding. Search or filter to find a topic.</p>
+            <div className="mt-7">
+              <SearchField id="blog-search" label="Search articles" placeholder="Search articles, for example React, AI, security" value={q} onChange={setQ} />
+            </div>
+          </div>
+        </div>
+      </section>
 
-      {/* Featured */}
-      {!q && cat === "All" && featured && (
-        <section className="bg-white pb-2 pt-8 sm:pb-4 sm:pt-14">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      {showFeatured && featured && (
+        <section className="ely-section ely-section-flush bg-white">
+          <div className="ely-container">
             <Reveal>
-              <Link to={`/blog/${featured.slug}`} className="card-lift group grid w-full overflow-hidden rounded-3xl border border-line bg-paper text-left shadow-card lg:grid-cols-2">
-                <div className="relative aspect-[16/10] overflow-hidden sm:aspect-auto sm:h-64 lg:h-full lg:min-h-[340px]">
-                  {featured.image ? <img src={featured.image} alt={featured.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" /> : <div aria-hidden="true" className="absolute inset-0 bg-brand-light" />}
-                  <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-lg bg-brand px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wide text-white sm:left-5 sm:top-5 sm:max-w-[calc(100%-2rem)] sm:px-3 sm:py-1.5 sm:text-[11px]">Featured · {featured.category}</span>
-                </div>
-                <div className="min-w-0 p-4 sm:p-10">
-                  <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] font-medium text-muted">
-                    {featured.date && <span className="flex items-center gap-1.5"><CalendarDays className="h-3.5 w-3.5 shrink-0" />{featured.date}</span>}
-                    {featured.readTime && <span className="flex items-center gap-1.5"><Clock3 className="h-3.5 w-3.5 shrink-0" />{featured.readTime}</span>}
-                  </p>
-                  <h2 className="font-display mt-2 line-clamp-3 break-words text-xl font-extrabold leading-tight text-charcoal transition group-hover:text-brand sm:mt-3 sm:line-clamp-none sm:text-3xl">{featured.title}</h2>
-                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted sm:mt-3 sm:line-clamp-3 sm:text-base">{featured.excerpt}</p>
-                  <span className="mt-4 flex items-center gap-3 sm:mt-5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-white sm:h-10 sm:w-10">{featured.author.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("")}</span>
-                    <span className="min-w-0"><span className="block break-words text-sm font-bold text-charcoal">{featured.author}</span>{featured.authorRole && <span className="block break-words text-[12px] text-muted">{featured.authorRole}</span>}</span>
-                  </span>
-                  <span className="mt-4 inline-flex items-center gap-2 text-[13px] font-semibold text-brand sm:mt-6 sm:text-sm">Read Article <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+              <Link to={`/blog/${featured.slug}`} className="group grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-14">
+                {featured.image && (
+                  <div className="ely-media aspect-[16/10] lg:col-span-7">
+                    <img src={featured.image} alt={featured.title} className="transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none" />
+                  </div>
+                )}
+                <div className={featured.image ? "lg:col-span-5" : "lg:col-span-12"}>
+                  <p className="ely-eyebrow">Featured · {featured.category}</p>
+                  <h2 className="ely-h2 mt-5 break-words text-[1.9rem] transition-colors group-hover:text-[var(--color-action)]">{featured.title}</h2>
+                  <p className="ely-body mt-4 text-[1rem]">{featured.excerpt}</p>
+                  <p className="ely-meta mt-5">{[featured.author, featured.date, featured.readTime].filter(Boolean).join(" · ")}</p>
+                  <span className="ely-link mt-7">Read article <ArrowRight className="ely-link-arrow h-4 w-4" aria-hidden="true" /></span>
                 </div>
               </Link>
             </Reveal>
@@ -72,34 +69,42 @@ export default function BlogPage() {
         </section>
       )}
 
-      {/* Categories + grid */}
-      <section className="bg-white py-8 sm:py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <Reveal>
-            <ChipScroller label="Blog categories">
-              {blogCategories.map((c) => (
-                <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className={chipClass(cat === c)}>
-                  {c}
-                </button>
-              ))}
-            </ChipScroller>
-          </Reveal>
+      <section className="ely-section bg-white">
+        <div className="ely-container">
+          <div role="group" aria-label="Blog categories" className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {blogCategories.map((c) => (
+              <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className="ely-chip shrink-0">{c}</button>
+            ))}
+          </div>
+
           {filtered.length === 0 ? (
-            <div className="mt-8 rounded-2xl border border-dashed border-line bg-paper p-6 text-center sm:mt-12 sm:p-14">
-              <p className="font-display text-lg font-bold text-charcoal">{blogPosts.length === 0 ? "Insights from ElyvoraTech" : featured && !q && cat === "All" ? "More articles coming as they are published" : "No articles found"}</p>
-              <p className="mt-1 text-sm text-muted">{blogPosts.length === 0 ? "For project advice and technology guidance, contact our team." : "Try a different search or category."}</p>
-              {blogPosts.length > 0 && (
-                <button type="button" onClick={() => { setQ(""); setCat("All"); }} className="mt-5 min-h-11 w-full rounded-xl bg-ink px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand sm:w-auto">Reset filters</button>
+            <div className="ely-empty mt-12">
+              <p className="ely-h3">{blogPosts.length === 0 ? "Articles are published here as they are written" : q || cat !== "All" ? "No articles match these filters" : "More articles coming soon"}</p>
+              <p className="ely-body mt-2 max-w-xl text-[0.95rem]">
+                {blogPosts.length === 0 ? "Browse the topics we cover. Published articles will appear in each category." : "Try a different search or category."}
+              </p>
+              {(q || cat !== "All") && (
+                <button type="button" onClick={() => { setQ(""); setCat("All"); }} className="ely-btn ely-btn-outline mt-7">Reset filters</button>
               )}
             </div>
           ) : (
-            <motion.div layout={!reduce} className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-              {filtered.map((p) => (
-                <motion.div key={p.slug} layout={!reduce} className="h-full" initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0 : 0.4 }}>
-                  <BlogCard p={p} />
-                </motion.div>
+            <ol className="mt-12 divide-y divide-line border-y border-line">
+              {filtered.map((p, i) => (
+                <li key={p.slug}>
+                  <Reveal delay={(i % 3) * 0.04}>
+                    <Link to={`/blog/${p.slug}`} className="group grid gap-4 py-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,3fr)_auto] sm:items-baseline sm:gap-10">
+                      <span className="ely-meta font-bold uppercase tracking-[0.12em] text-[var(--color-action)]">{p.category}</span>
+                      <span className="min-w-0">
+                        <span className="font-display block break-words text-[1.25rem] font-bold leading-snug text-[var(--color-heading)] transition-colors group-hover:text-[var(--color-action)]">{p.title}</span>
+                        {p.excerpt && <span className="ely-body mt-2 line-clamp-2 block text-[0.95rem]">{p.excerpt}</span>}
+                        <span className="ely-meta mt-3 block">{[p.date, p.readTime].filter(Boolean).join(" · ")}</span>
+                      </span>
+                      <span className="ely-link text-sm sm:justify-self-end">Read <ArrowRight className="ely-link-arrow h-4 w-4" aria-hidden="true" /></span>
+                    </Link>
+                  </Reveal>
+                </li>
               ))}
-            </motion.div>
+            </ol>
           )}
         </div>
       </section>

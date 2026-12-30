@@ -5,6 +5,7 @@ import { Logo } from "./Logo";
 import { useSiteSettings } from "../../hooks/useSettings";
 import { usePublicServices } from "../../hooks/usePublicData";
 import { safeExternalUrl } from "../../lib/mappers";
+import { OPENING_HOURS } from "../../data/site";
 
 const footerNav = [
   { label: "Home", path: "/" },
@@ -109,7 +110,7 @@ export function Footer() {
               )}
               <li className="flex items-start gap-3">
                 <Clock className="mt-1 h-4 w-4 shrink-0 text-[var(--color-accent-cyan)]" aria-hidden="true" />
-                <span>All 7 days, 9 AM to 6 PM</span>
+                <span>{OPENING_HOURS}</span>
               </li>
             </ul>
           </div>

@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Calendar, User, Clock3 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { usePublicProjects } from "../hooks/usePublicProjects";
 import { useSiteStats } from "../hooks/useSiteStats";
-import { PageHero, CTASection, useQuote } from "../components/layout/index";
-import { Reveal, Counter, ChipScroller, SearchField, chipClass } from "../components/ui/index";
+import { CTASection, useQuote } from "../components/layout/index";
+import { Reveal, Counter, SearchField } from "../components/ui/index";
 
 const filters = ["All", "Web", "Mobile", "UI/UX", "Software", "E-Commerce", "Video Editing", "Graphic Designing", "Branding"];
 
@@ -16,120 +15,117 @@ export default function Portfolio() {
   const { projects } = usePublicProjects();
   const stats = useSiteStats();
   const location = useLocation();
+  const navigate = useNavigate();
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
     return projects.filter((p) =>
       (filter === "All" || p.category === filter) &&
       (!q || [p.name, p.category, p.client, p.description, p.longDescription, ...p.technologies].join(" ").toLowerCase().includes(q)));
   }, [projects, filter, query]);
-  const navigate = useNavigate();
-  const reduce = useReducedMotion();
+
   // Legacy links (/portfolio#project-slug) go to the case study page.
   useEffect(() => {
     const slug = location.hash.replace("#", "");
     if (slug && projects.some((p) => p.slug === slug)) navigate(`/portfolio/${slug}`, { replace: true });
   }, [location.hash, projects, navigate]);
 
+  const liveStats = [
+    { v: stats.projectsShipped, s: "", l: "Projects published" },
+    { v: stats.industriesServed, s: "", l: "Industries served" },
+    ...(stats.clientSatisfaction !== null ? [{ v: stats.clientSatisfaction, s: "%", l: "Client satisfaction" }] : []),
+  ].filter((s) => s.v > 0);
+
   return (
     <>
-      <PageHero
-        eyebrow="Portfolio"
-        title="Our work, shared as it ships."
-        sub="Completed work and case studies are published here."
-      >
-        <div className="mt-5 grid max-w-xl grid-cols-3 gap-2 empty:hidden sm:mt-8 sm:gap-4">
-          {[
-            { v: stats.projectsShipped, s: "", l: "Projects shipped" },
-            ...(stats.clientSatisfaction !== null ? [{ v: stats.clientSatisfaction, s: "%", l: "Client satisfaction" }] : []),
-            { v: stats.industriesServed, s: "", l: "Industries served" },
-          ].filter((s) => s.v > 0).map((s) => (
-            <div key={s.l} className="rounded-xl border border-line bg-white p-2.5 shadow-card sm:p-4">
-              <p className="font-display text-lg font-extrabold text-ink sm:text-2xl"><Counter value={s.v} suffix={s.s} /></p>
-              <p className="mt-0.5 text-[10.5px] font-medium leading-tight text-muted sm:text-[11.5px]">{s.l}</p>
-            </div>
-          ))}
+      <section className="border-b border-line bg-white pb-14 pt-14 sm:pb-20 sm:pt-20">
+        <div className="ely-container">
+          <p className="ely-eyebrow">Portfolio</p>
+          <h1 className="ely-h1 mt-5 max-w-3xl">Our work, published as it ships.</h1>
+          <p className="ely-lead mt-6 max-w-2xl">
+            Each case study explains the challenge, the solution and the result. Only completed projects and confirmed outcomes are shown here.
+          </p>
+          {liveStats.length > 0 && (
+            <dl className="mt-12 grid max-w-2xl grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-md)] border border-line bg-line sm:grid-cols-3">
+              {liveStats.map((s) => (
+                <div key={s.l} className="bg-white p-5">
+                  <dd className="font-display text-2xl font-extrabold tabular-nums text-[var(--color-heading)]"><Counter value={s.v} suffix={s.s} /></dd>
+                  <dt className="ely-meta mt-1">{s.l}</dt>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
-      </PageHero>
+      </section>
 
-      <section className="bg-paper py-10 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <Reveal>
-            <SearchField id="portfolio-search" label="Search projects" placeholder="Search projects, client or technology" value={query} onChange={setQuery} />
-            <div className="mt-3 flex items-center justify-between gap-3 sm:mt-4">
-              <ChipScroller label="Project categories" className="min-w-0 flex-1">
-                {filters.map((f) => (
-                  <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className={chipClass(filter === f)}>
-                    {f}
-                  </button>
-                ))}
-              </ChipScroller>
-              <p className="hidden shrink-0 text-sm font-medium text-muted sm:block">Showing <span className="font-bold text-charcoal">{list.length}</span> project{list.length === 1 ? "" : "s"}</p>
+      <section className="ely-section ely-section-flush bg-white">
+        <div className="ely-container">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div role="group" aria-label="Project categories" className="flex min-w-0 gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {filters.map((f) => (
+                <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className="ely-chip shrink-0">{f}</button>
+              ))}
             </div>
-            <p className="mt-2 text-[13px] font-medium text-muted sm:hidden">Showing <span className="font-bold text-charcoal">{list.length}</span> project{list.length === 1 ? "" : "s"}</p>
-          </Reveal>
+            <div className="w-full lg:max-w-sm">
+              <SearchField id="portfolio-search" label="Search projects" placeholder="Search projects, client or technology" value={query} onChange={setQuery} />
+            </div>
+          </div>
+          <p className="ely-meta mt-6" aria-live="polite">Showing {list.length} project{list.length === 1 ? "" : "s"}</p>
+        </div>
+      </section>
 
-          <motion.div layout={!reduce} className="mt-6 grid gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-2">
-            {list.map((p) => (
-              <motion.article
-                key={p.slug}
-                layout={!reduce}
-                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: reduce ? 0 : 0.45 }}
-                className="card-lift group overflow-hidden rounded-2xl border border-line bg-white shadow-card"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden sm:aspect-auto sm:h-72">
-                  {p.image ? <img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /> : <div aria-hidden="true" className="h-full w-full bg-brand-light" />}
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent" />
-                  <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-lg bg-white/95 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider text-charcoal sm:left-5 sm:top-5 sm:max-w-[calc(100%-2rem)] sm:px-3 sm:py-1.5 sm:text-[11px]">{p.category}</span>
-                  <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3 sm:bottom-5 sm:left-5 sm:right-5 sm:gap-4">
-                    <h2 className="font-display line-clamp-2 min-w-0 break-words text-lg font-extrabold leading-tight text-white sm:line-clamp-none sm:text-2xl">{p.name}</h2>
-                  </div>
+      <section className="ely-section ely-section-top-tight bg-white">
+        <div className="ely-container">
+          {list.length === 0 ? (
+            <Reveal>
+              <div className="ely-empty">
+                <p className="ely-h3">{projects.length === 0 ? "No case studies published yet" : query ? "No projects match your search" : "No projects in this category yet"}</p>
+                <p className="ely-body mt-2 max-w-xl text-[0.95rem]">
+                  {projects.length === 0
+                    ? "Completed projects will be published here as case studies once they are ready to share. In the meantime, tell us about your project."
+                    : "Try a different search or category to see more of our work."}
+                </p>
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                  {projects.length > 0 && <button type="button" onClick={() => { setFilter("All"); setQuery(""); }} className="ely-btn ely-btn-outline">Show all projects</button>}
+                  <button type="button" onClick={open} className="ely-btn ely-btn-primary">Start a project <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
                 </div>
-                <div className="p-4 sm:p-7">
-                  {(p.client || p.year || p.duration) && (
-                  <div className="flex flex-wrap gap-x-3.5 gap-y-1 text-[11.5px] font-medium text-muted sm:gap-x-5 sm:gap-y-1.5 sm:text-[12px]">
-                    {p.client && <span className="flex items-center gap-1.5"><User className="h-3.5 w-3.5" />{p.client}</span>}
-                    {p.year && <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" />{p.year}</span>}
-                    {p.duration && <span className="flex items-center gap-1.5"><Clock3 className="h-3.5 w-3.5" />{p.duration}</span>}
-                  </div>
-                  )}
-                  {(p.longDescription || p.description) && <p className="mt-2.5 line-clamp-3 text-[13.5px] leading-relaxed text-muted sm:mt-3 sm:line-clamp-none sm:text-sm">{(p.longDescription || p.description).length > 160 ? `${(p.longDescription || p.description).slice(0, 160)}…` : (p.longDescription || p.description)}</p>}
-                  <div className="mt-3 flex flex-wrap gap-1.5 sm:mt-4">
-                    {p.technologies.map((t, i) => (
-                      <span key={t} className={`max-w-full break-words rounded-md bg-paper px-2 py-1 text-[11px] font-semibold text-charcoal/70 sm:px-2.5 sm:text-[11.5px] ${i > 3 ? "hidden sm:inline-block" : ""}`}>{t}</span>
-                    ))}
-                  </div>
-                  {p.results.length > 0 && (
-                  <div className="mt-4 grid gap-2 rounded-2xl bg-paper p-3 sm:mt-5 sm:gap-3 sm:p-4" style={{ gridTemplateColumns: `repeat(${Math.min(p.results.length, 3)}, minmax(0, 1fr))` }}>
-                    {p.results.slice(0, 3).map((r) => (
-                      <div key={r.label} className="text-center">
-                        <p className="font-display break-words text-base font-extrabold text-brand sm:text-xl">{r.value}</p>
-                        <p className="mt-0.5 text-[11px] font-medium leading-tight text-muted">{r.label}</p>
+              </div>
+            </Reveal>
+          ) : (
+            <ol className="space-y-20 lg:space-y-28">
+              {list.map((p, i) => (
+                <li key={p.slug} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
+                  <Reveal className={i % 2 ? "lg:order-2 lg:col-span-7" : "lg:col-span-7"}>
+                    <Link to={`/portfolio/${p.slug}`} className="group block">
+                      <div className="ely-media aspect-[16/10]">
+                        {p.image ? <img src={p.image} alt={p.name} loading="lazy" className="transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none" /> : <div aria-hidden="true" className="h-full w-full bg-[var(--color-surface-muted)]" />}
                       </div>
-                    ))}
-                  </div>
-                  )}
-                  <div className="mt-4 flex flex-col gap-2 min-[480px]:flex-row sm:mt-5 sm:gap-3">
-                    <Link to={`/portfolio/${p.slug}`} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-white sm:px-5 sm:py-3 transition hover:bg-brand">
-                      View Case Study <ArrowUpRight className="h-4 w-4" />
                     </Link>
-                    <button type="button" onClick={open} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-charcoal sm:px-5 sm:py-3 transition hover:border-brand hover:text-brand">
-                      Start Similar <ArrowRight className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </motion.div>
-          {list.length === 0 && (
-            <div className="mt-6 rounded-2xl border border-dashed border-line bg-white p-6 text-center sm:mt-8 sm:p-14">
-              <p className="font-display text-lg font-bold text-charcoal">{projects.length === 0 ? "No projects published yet" : query ? "No projects match your search" : "No projects in this category yet"}</p>
-              <p className="mt-1 text-sm text-muted">{projects.length === 0 ? "Completed projects will be published here as they ship." : "Try a different search or category to see more of our work."}</p>
-              {projects.length > 0 && (
-                <button type="button" onClick={() => { setFilter("All"); setQuery(""); }} className="btn-primary mt-5 min-h-11 rounded-xl px-6 py-2.5 text-sm font-semibold">Show all projects</button>
-              )}
-            </div>
+                  </Reveal>
+                  <Reveal delay={0.08} className={i % 2 ? "lg:order-1 lg:col-span-5" : "lg:col-span-5"}>
+                    <div>
+                      {p.category && <p className="ely-eyebrow">{p.category}</p>}
+                      <h2 className="ely-h2 mt-4 break-words text-[1.7rem]">
+                        <Link to={`/portfolio/${p.slug}`} className="transition-colors hover:text-[var(--color-action)]">{p.name}</Link>
+                      </h2>
+                      {(p.longDescription || p.description) && <p className="ely-body mt-4 line-clamp-4 text-[0.98rem]">{p.longDescription || p.description}</p>}
+                      {(p.client || p.year || p.industry) && (
+                        <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-5 text-sm">
+                          {p.client && <div><dt className="ely-meta">Client</dt><dd className="font-semibold text-[var(--color-heading)]">{p.client}</dd></div>}
+                          {p.year && <div><dt className="ely-meta">Year</dt><dd className="font-semibold text-[var(--color-heading)]">{p.year}</dd></div>}
+                          {p.industry && <div><dt className="ely-meta">Industry</dt><dd className="font-semibold text-[var(--color-heading)]">{p.industry}</dd></div>}
+                        </dl>
+                      )}
+                      {p.technologies.length > 0 && (
+                        <div className="mt-5 flex flex-wrap gap-2">
+                          {p.technologies.slice(0, 5).map((t) => <span key={t} className="ely-chip min-h-8 cursor-default px-2.5 text-[0.78rem] font-medium">{t}</span>)}
+                        </div>
+                      )}
+                      <Link to={`/portfolio/${p.slug}`} className="ely-link mt-8">View case study <ArrowRight className="ely-link-arrow h-4 w-4" aria-hidden="true" /></Link>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
           )}
         </div>
       </section>

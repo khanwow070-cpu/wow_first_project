@@ -20,3 +20,8 @@ export const navLinks = [
 ];
 
 export const clientBrands: string[] = [];
+
+// Opening hours line shown on Contact, About and the footer. It is the
+// display string documented in the original admin Settings help text.
+// The database has no opening-hours field, so it is not editable in admin.
+export const OPENING_HOURS = "All 7 days, 9 AM to 6 PM";

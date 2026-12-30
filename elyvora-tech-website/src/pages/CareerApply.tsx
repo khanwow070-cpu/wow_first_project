@@ -59,9 +59,9 @@ function formatStatusDate(value: string | null) {
   return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 const empty: Values = { name: "", email: "", phone: "", portfolio: "", cover_letter: "" };
-const inputCls = "min-h-11 w-full min-w-0 rounded-lg border border-line bg-white px-3 py-2.5 text-base text-charcoal outline-none transition placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/25 sm:px-3.5 sm:text-sm";
-const labelCls = "mb-1 block text-[13px] font-semibold text-charcoal sm:mb-1.5";
-const errorCls = "mt-1.5 break-words text-[12.5px] font-semibold text-red-600";
+const inputCls = "ely-input";
+const labelCls = "ely-label";
+const errorCls = "mt-1.5 break-words text-sm font-semibold text-red-700";
 
 function validate(values: Values, resume: File | null) {
   const errors: Partial<Record<keyof Values | "resume", string>> = {};
@@ -210,17 +210,17 @@ export default function CareerApply() {
   }
 
   if (loading) {
-    return <><PageHero eyebrow="Careers" title="Application Form" sub="Loading the selected position." /><section className="bg-paper pb-24 pt-14 text-center text-sm font-semibold text-muted sm:py-20">Loading position...</section></>;
+    return <><PageHero eyebrow="Careers" title="Application Form" sub="Loading the selected position." /><section className="bg-[var(--color-surface-muted)] pb-24 pt-14 text-center text-sm font-semibold text-muted sm:py-20">Loading position...</section></>;
   }
 
   if (!job) {
     return (
       <>
         <PageHero eyebrow="Careers" title="Position not available" sub="This position may have closed or the link may be incorrect." />
-        <section className="bg-paper pb-24 pt-10 sm:py-16">
+        <section className="bg-[var(--color-surface-muted)] pb-24 pt-10 sm:py-16">
           <div className="mx-auto max-w-2xl px-4 text-center sm:px-6">
             <p className="text-sm leading-relaxed text-muted">Please return to Open Positions and choose a current role.</p>
-            <Link to="/careers" className="btn-primary mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl px-7 py-3 text-sm font-semibold"><ArrowLeft className="h-4 w-4" /> Back to Careers</Link>
+            <Link to="/careers" className="ely-btn ely-btn-primary w-full sm:w-auto"><ArrowLeft className="h-4 w-4" /> Back to Careers</Link>
             {/* Applicants can still check their status after the
                 position closes or is drafted in the admin panel. */}
             <div className="mt-7 rounded-2xl border border-line bg-white p-5 text-left shadow-card sm:mt-10 sm:p-8">
@@ -231,7 +231,7 @@ export default function CareerApply() {
                   <p className="text-sm font-semibold text-charcoal">{(STATUS_COPY[applicationStatus.status]?.label) || applicationStatus.status}</p>
                   <p className="mt-1 text-sm leading-relaxed text-muted">{STATUS_COPY[applicationStatus.status]?.message || "Our team will update this status as your application moves forward."}</p>
                   {applicationStatus.job_title && <p className="mt-2 text-sm text-muted">Position: <span className="font-semibold text-charcoal">{applicationStatus.job_title}</span></p>}
-                  <button type="button" onClick={checkAnotherEmail} className="btn-primary mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold"><Search className="h-4 w-4" /> Check another email</button>
+                  <button type="button" onClick={checkAnotherEmail} className="ely-btn ely-btn-primary w-full sm:w-auto"><Search className="h-4 w-4" /> Check another email</button>
                 </div>
               ) : (
                 <form noValidate className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-start" onSubmit={(event) => { event.preventDefault(); void checkStatus(statusEmail); }}>
@@ -240,12 +240,12 @@ export default function CareerApply() {
                     <input ref={statusEmailRef} id="closed-status-email" value={statusEmail} onChange={(e) => { setStatusEmail(e.target.value); setStatusError(""); setStatusNotFound(false); }} type="email" autoComplete="email" placeholder="you@example.com" className={inputCls} />
                     {statusError && <p role="alert" className={errorCls}>{statusError}</p>}
                   </div>
-                  <button type="submit" disabled={checkingStatus} className="btn-primary flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60 sm:mt-6">
+                  <button type="submit" disabled={checkingStatus} className="ely-btn ely-btn-primary w-full sm:w-auto">
                     {checkingStatus ? "Checking..." : "Check Status"} <Search className="h-4 w-4" />
                   </button>
                 </form>
               )}
-              {statusNotFound && <p role="status" className="mt-4 rounded-xl border border-line bg-paper px-4 py-3 text-[13px] font-semibold text-ink">No application found for this email for this position. Please check the email address.</p>}
+              {statusNotFound && <p role="status" className="mt-4 rounded-xl border border-line bg-[var(--color-surface-muted)] px-4 py-3 text-[13px] font-semibold text-ink">No application found for this email for this position. Please check the email address.</p>}
             </div>
           </div>
         </section>
@@ -271,10 +271,10 @@ export default function CareerApply() {
         </div>
       </PageHero>
 
-      <section className="bg-paper pb-24 pt-8 sm:py-16">
+      <section className="ely-section bg-white">
         <div className="mx-auto grid max-w-6xl gap-4 px-4 sm:gap-6 sm:px-6 lg:grid-cols-[0.85fr_1.15fr]">
-          <aside className="card-lift h-fit rounded-2xl border border-line bg-white p-5 shadow-card sm:p-8">
-            <span className="section-eyebrow">Position Details</span>
+          <aside className="ely-card h-fit p-6 sm:p-9">
+            <span className="ely-eyebrow">Position Details</span>
             <h2 className="font-display mt-2 break-words text-xl font-extrabold leading-tight text-charcoal sm:text-2xl">{job.title}</h2>
             {job.description && <p className="mt-3 line-clamp-4 text-[13.5px] leading-relaxed text-muted sm:mt-4 sm:line-clamp-none sm:text-sm">{job.description}</p>}
             {job.responsibilities.length > 0 && (
@@ -294,24 +294,24 @@ export default function CareerApply() {
             <Link to="/careers" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand hover:underline sm:mt-7"><ArrowLeft className="h-4 w-4" /> Back to Open Positions</Link>
           </aside>
 
-          <div className="card-lift rounded-2xl border border-line bg-white p-5 shadow-card sm:p-8">
+          <div className="ely-card p-6 sm:p-9">
             {applied ? (
               <div className="py-6 text-center sm:py-10">
                 <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-light sm:h-16 sm:w-16"><CheckCircle2 className="h-8 w-8 text-brand" /></span>
                 <h2 className="font-display mt-4 text-xl font-extrabold text-charcoal sm:mt-5 sm:text-2xl">Application sent successfully</h2>
                 <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">Thanks for applying for <span className="font-semibold text-charcoal">{job.title}</span>. We review every application and will reply as soon as we can. You can check your application status below with the email you applied with.</p>
-                <Link to="/careers" className="btn-primary mt-7 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-7 py-3 text-sm font-semibold sm:w-auto">Back to Careers</Link>
+                <Link to="/careers" className="ely-btn ely-btn-primary w-full sm:w-auto">Back to Careers</Link>
               </div>
             ) : applicationStatus && statusCopy ? (
               <div aria-live="polite">
-                <span className="section-eyebrow">Application Status</span>
+                <span className="ely-eyebrow">Application Status</span>
                 <h2 ref={statusHeadingRef} tabIndex={-1} className="font-display mt-2 text-xl font-extrabold text-charcoal outline-none sm:text-2xl">Your application status</h2>
                 <span className={`mt-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-bold leading-none ring-1 ${statusCopy.pill}`}>
                   <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" />
                   {statusCopy.label}
                 </span>
                 <p className="mt-4 text-sm leading-relaxed text-muted">{statusCopy.message}</p>
-                <dl className="mt-5 space-y-2.5 rounded-xl border border-line bg-paper px-3.5 py-3.5 text-sm sm:mt-6 sm:space-y-3 sm:px-4 sm:py-4">
+                <dl className="mt-5 space-y-2.5 rounded-xl border border-line bg-[var(--color-surface-muted)] px-3.5 py-3.5 text-sm sm:mt-6 sm:space-y-3 sm:px-4 sm:py-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     <dt className="font-semibold text-charcoal">Position</dt>
                     <dd className="min-w-0 break-words text-right text-muted">{applicationStatus.job_title || job.title}</dd>
@@ -330,15 +330,15 @@ export default function CareerApply() {
                   )}
                 </dl>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <button type="button" onClick={checkAnotherEmail} className="btn-primary inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold sm:w-auto">
+                  <button type="button" onClick={checkAnotherEmail} className="ely-btn ely-btn-primary w-full sm:w-auto">
                     <Search className="h-4 w-4" /> Check another email
                   </button>
-                  <Link to="/careers" className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-line bg-white px-6 py-3 text-sm font-bold text-brand hover:underline sm:w-auto"><ArrowLeft className="h-4 w-4" /> Back to Careers</Link>
+                  <Link to="/careers" className="ely-btn ely-btn-outline w-full sm:w-auto"><ArrowLeft className="h-4 w-4" /> Back to Careers</Link>
                 </div>
               </div>
             ) : (
               <form noValidate onSubmit={submit}>
-                <span className="section-eyebrow">Application Form</span>
+                <span className="ely-eyebrow">Application Form</span>
                 <h2 className="font-display mt-2 break-words text-xl font-extrabold leading-tight text-charcoal sm:text-2xl">Apply for {job.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">Fields marked with * are required.</p>
                 <div className="mt-5 grid gap-4 sm:mt-7 sm:grid-cols-2 sm:gap-5">
@@ -369,7 +369,7 @@ export default function CareerApply() {
                   </div>
                   <div className="sm:col-span-2">
                     <span className={labelCls}>Upload Resume *</span>
-                    <label className="flex min-h-14 cursor-pointer flex-wrap items-center justify-center gap-2 rounded-xl border border-dashed border-line bg-paper px-3.5 py-3.5 text-center text-[13px] font-semibold text-muted sm:px-4 sm:py-4 sm:text-sm transition hover:border-brand hover:text-brand focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/30">
+                    <label className="flex min-h-14 cursor-pointer flex-wrap items-center justify-center gap-2 rounded-xl border border-dashed border-line bg-[var(--color-surface-muted)] px-3.5 py-3.5 text-center text-[13px] font-semibold text-muted sm:px-4 sm:py-4 sm:text-sm transition hover:border-brand hover:text-brand focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/30">
                       <Upload className="h-4 w-4 shrink-0" />
                       <span className="min-w-0 break-all">{resume ? resume.name : "Choose Resume (PDF, DOC or DOCX, maximum 5 MB)"}</span>
                       <input type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="sr-only" onChange={(e) => { setResume(e.target.files?.[0] ?? null); setErrors((prev) => ({ ...prev, resume: undefined })); }} />
@@ -387,7 +387,7 @@ export default function CareerApply() {
                     )}
                   </div>
                 )}
-                <button type="submit" disabled={submitting} className="btn-primary mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60 sm:mt-6 sm:px-6 sm:py-3.5">
+                <button type="submit" disabled={submitting} className="ely-btn ely-btn-primary w-full sm:w-auto">
                   {submitting ? "Submitting Application..." : "Submit Application"} <Send className="h-4 w-4" />
                 </button>
               </form>
@@ -424,12 +424,12 @@ export default function CareerApply() {
                   />
                   {statusError && <p id="status-email-error" role="alert" className={errorCls}>{statusError}</p>}
                 </div>
-                <button type="submit" disabled={checkingStatus} className="btn-primary flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60 sm:mt-6">
+                <button type="submit" disabled={checkingStatus} className="ely-btn ely-btn-primary w-full sm:w-auto">
                   {checkingStatus ? "Checking..." : "Check Status"} <Search className="h-4 w-4" />
                 </button>
               </form>
               {statusNotFound && (
-                <p role="status" className="mt-4 rounded-xl border border-line bg-paper px-4 py-3 text-[13px] font-semibold text-ink">
+                <p role="status" className="mt-4 rounded-xl border border-line bg-[var(--color-surface-muted)] px-4 py-3 text-[13px] font-semibold text-ink">
                   No application found for this email for {job.title}. Please check the email address, or apply using the application form on this page.
                 </p>
               )}

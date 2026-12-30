@@ -1,27 +1,39 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, Home } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+
+const quickLinks = [
+  { label: "Services", to: "/services" },
+  { label: "Portfolio", to: "/portfolio" },
+  { label: "Technologies", to: "/technologies" },
+  { label: "Blog", to: "/blog" },
+  { label: "Contact", to: "/contact" },
+];
 
 export default function NotFound() {
   return (
-    <section className="relative overflow-hidden bg-ink py-14 sm:py-20 lg:py-36">
-      <div className="hero-glow pointer-events-none absolute inset-0" />
-      <div className="bg-grid-dark pointer-events-none absolute inset-0" />
-      <div className="relative mx-auto max-w-2xl px-4 text-center sm:px-6">
-        <p className="font-mono text-xs font-bold uppercase tracking-[0.24em] text-accent lg:text-sm lg:tracking-[0.3em]">404</p>
-        <h1 className="font-display mt-3 text-[1.7rem] font-extrabold leading-tight tracking-tight text-white text-balance sm:text-4xl lg:mt-4 lg:text-5xl">
-          This page doesn't exist
-        </h1>
-        <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-grey sm:text-base lg:mt-4">
-          The link may be broken or the page may have moved. Let's get you back to familiar ground.
-        </p>
-        <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap lg:mt-9">
-          <Link to="/" className="btn-primary flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-7 py-3 text-sm font-semibold sm:w-auto lg:py-3.5">
-            <Home className="h-4 w-4" /> Back to Home
-          </Link>
-          <Link to="/contact" className="btn-ghost-dark flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-7 py-3 text-sm font-semibold sm:w-auto lg:py-3.5">
-            <ArrowLeft className="h-4 w-4" /> Contact Us
-          </Link>
+    <section className="ely-section bg-white">
+      <div className="ely-container grid gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-end lg:gap-20">
+        <div>
+          <p className="ely-index text-[var(--color-action)]">Error 404</p>
+          <h1 className="ely-h1 mt-5">This page doesn't exist.</h1>
+          <p className="ely-lead mt-6 max-w-xl">The link may be broken or the page may have moved. Start again from the home page, or choose a section below.</p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Link to="/" className="ely-btn ely-btn-primary"><ArrowLeft className="h-4 w-4 rotate-0" aria-hidden="true" /> Back to home</Link>
+            <Link to="/contact" className="ely-btn ely-btn-outline">Contact us</Link>
+          </div>
         </div>
+        <nav aria-label="Useful pages" className="border-t-2 border-[var(--color-heading)]">
+          <ul className="divide-y divide-line">
+            {quickLinks.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to} className="group flex items-center justify-between py-5 font-display text-[1.15rem] font-bold text-[var(--color-heading)] transition-colors hover:text-[var(--color-action)]">
+                  {l.label}
+                  <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   );

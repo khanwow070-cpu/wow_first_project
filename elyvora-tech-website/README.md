@@ -1,122 +1,162 @@
-# ElyvoraTech Website (`elyvora-tech-website`)
+# ElyvoraTech Website
 
-Full-stack software house website for **ElyvoraTech**, tagline
-**Innovate • Build • Grow**. A React + TypeScript + Vite frontend and an
-Express + MySQL backend.
+Website for **ElyvoraTech**, a software house building websites, mobile apps
+and custom software. Tagline: **Innovate • Build • Grow**.
+
+- Frontend: React 19, TypeScript, Vite 7, Tailwind CSS 4, Framer Motion, React Router (HashRouter)
+- Backend: Express 5 API with MySQL (`mysql2`); tables are created automatically on first start
+- Admin panel: `/#/admin` (same site, signed-in management of content, enquiries and settings)
 
 ## Requirements
 
-- Node.js 20 or newer (the dependency versions are pinned in `package-lock.json`)
+- Node.js 20 or newer
 - npm
-- MySQL 8 (or XAMPP's MySQL) for the API. The frontend runs without it, using
-  bundled fallback content, but forms and admin-managed data need the API.
+- MySQL 8 (or MariaDB / XAMPP MySQL) for the API and admin panel.
+  The public website still renders without the API, using bundled fallback content.
+  Forms, admin data and live content need the API and MySQL.
 
-## Install
+## 1. Install
 
 ```bash
-npm ci          # installs exactly the locked dependency versions
-cp .env.example .env   # then edit .env (see Environment variables)
+npm ci                  # installs the exact versions in package-lock.json
+cp .env.example .env    # then edit .env (see section 3)
 ```
 
-## Environment variables
+Never commit `.env`. It is already listed in `.gitignore`.
 
-All backend settings live in `.env` (never commit it). See `.env.example`
-for the full, commented list. Key values:
+## 2. Run in development
+
+Two terminals:
+
+```bash
+# Terminal 1: API (needs MySQL and a configured .env)
+npm run api             # node server/index.js, default port 8787
+
+# Terminal 2: website
+npm run dev             # Vite dev server, default http://localhost:5173
+```
+
+- Website: `http://localhost:5173`
+- API health check: `http://localhost:8787/api/health`
+- Admin panel: `http://localhost:5173/#/admin`
+
+If the API is not running, the browser console shows connection errors for
+`/api/public/*`. That is expected: the site falls back to its bundled content,
+and forms show an error message instead of saving.
+
+## 3. Environment variables
+
+All backend settings are read from `.env` in the project root. `.env.example`
+lists every key with a comment. Summary:
 
 | Variable | Purpose |
 | --- | --- |
-| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_SSL` | MySQL connection (database and tables are created automatically) |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_SSL` | MySQL connection. The database is created if missing (`CREATE DATABASE IF NOT EXISTS`). |
 | `PORT` | API port (default `8787`) |
-| `JWT_SECRET` | Long random secret that signs admin sessions (required in production) |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | First admin account, created only while no admin exists |
+| `NODE_ENV` | `development` or `production` |
+| `JWT_SECRET` | Long random secret (32+ characters) that signs admin sessions. Required in production. |
+| `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | First admin account, created only while no admin exists. Change the password on first sign-in. |
 | `ALLOWED_ORIGINS`, `ALLOW_LOCALHOST_ORIGINS` | CORS origins allowed to call the API |
-| `APP_URL`, `API_PUBLIC_URL`, `TRUST_PROXY` | Public URLs and reverse-proxy settings |
-| `SMTP_*` | Optional email for password resets and notifications |
+| `APP_URL`, `API_PUBLIC_URL` | Public URLs used in links and emails |
+| `TRUST_PROXY` | Only enable behind a reverse proxy you control |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Optional email for password resets and notifications. Use an app password, not your normal mailbox password. |
 
-Frontend build variables: `VITE_API_URL` (optional; defaults to the same host
-on port 8787). Never put secrets in a `VITE_` variable.
+Frontend build variable (optional): `VITE_API_URL`, the API base URL. If it is
+not set, the site uses the same host on port 8787. Never put secrets in a
+`VITE_` variable: anything with that prefix is bundled into the public JavaScript.
 
-## Run in development
+## 4. MySQL
 
-Terminal 1 (API, requires MySQL):
+1. Start MySQL and create a user with rights on the database you name in `DB_NAME`
+   (or let an administrator create it).
+2. Set `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` in `.env`.
+3. Start the API with `npm run api`. On first start it creates the database,
+   tables and the first admin account.
 
-```bash
-npm run api
-```
+Seed data in `server/db/seed/` supplies the service, technology and team
+records. Projects, testimonials, blog posts and job openings are intentionally
+empty; add them through the admin panel when they are real.
 
-Terminal 2 (website):
-
-```bash
-npm run dev
-```
-
-Open the address Vite prints (usually http://localhost:5173). Check the API
-at http://localhost:8787/api/health.
-
-## Production build
+## 5. Production build
 
 ```bash
-npm run build      # Vite production build into dist/
-npm run preview    # serve dist/ locally for a final check
-npx tsc --noEmit   # type-check
+npm run build           # type-check is run separately; see below
+npx tsc --noEmit        # TypeScript check
+npm run preview         # serve dist/ locally for a final check
 ```
 
-## Project structure
+`npm run build` writes the static site to `dist/`. Serve `dist/` from any static
+host, and run the API (`npm run api`) with `NODE_ENV=production` and a real
+`JWT_SECRET` behind HTTPS.
+
+## 6. Admin access
+
+- Open `/#/admin` and sign in with the admin email and password.
+- The first admin is created from `ADMIN_EMAIL` and `ADMIN_PASSWORD` when no
+  admin exists. If `ADMIN_PASSWORD` is missing, the default placeholder, or too short,
+  no admin is created and the server logs a `[security]` warning.
+- The public footer does not link to the admin panel. Bookmark `/#/admin`.
+
+## 7. Quality checks
+
+```bash
+npx tsc --noEmit                 # type check (passes)
+npm run build                    # production build (passes)
+```
+
+Browser QA scripts live in `scripts/`. They use `puppeteer-core` and a Chrome
+binary, which are not project dependencies. Install them in a separate folder
+and point `CHROME_PATH` at Chrome or Chromium:
+
+```bash
+CHROME_PATH=/path/to/chrome node scripts/qa-routes.mjs http://localhost:5173 qa-screenshots
+CHROME_PATH=/path/to/chrome node scripts/qa-functional.mjs http://localhost:5173
+SECTIONS=1 CHROME_PATH=/path/to/chrome node scripts/qa-screenshots.mjs http://localhost:5173 qa-screenshots/homepage-sections 1440 900 /
+```
+
+- `qa-routes.mjs`: every public route at nine viewports, horizontal overflow,
+  content left invisible after scrolling, console errors. Writes `qa-screenshots/`.
+- `qa-functional.mjs`: navigation, dropdown, mobile menu, footer links, quote dialog,
+  filters, contact-form validation and the unreachable-server message, admin login screen.
+- `qa-screenshots.mjs`: homepage full-page and per-section captures.
+
+## 8. Project structure
 
 ```
 src/
-  components/layout/   Header (incl. Services dropdown), Footer, Logo, quote modal
-  components/ui/       shared UI (Reveal, SectionHeading, icons, Counter)
-  sections/home/       homepage sections, one component per section
-  sections/about|careers/
-  pages/               one file per route
-  data/                fallback content shown until the API answers
-  hooks/               public-data hooks (API first, fallback second)
-  admin/               admin panel
-  index.css            design tokens (@theme and :root) and global styles
-server/                Express API, MySQL schema, seeds (unchanged)
-public/                logos, icons, images, robots.txt
+  App.tsx                   HashRouter and all routes (lazy loaded)
+  index.css                 design tokens (:root), Tailwind import and page system (.ely-*)
+  components/layout/        Header (incl. Services dropdown), Footer, PageHero, CTASection, quote modal
+  components/ui/            Reveal, SectionHeading, Counter, icons, filter and search fields
+  sections/home/            homepage sections, one component per section
+  sections/careers/         openings list and perks band
+  pages/                    one file per public route (About, Services, Portfolio, Technologies,
+                            Team, Careers, CareerApply, Blog, Contact, legal, NotFound)
+  pages/DetailPages.tsx     service, project, team, technology and article detail pages
+  data/                     fallback content used until the API answers, plus OPENING_HOURS
+  hooks/                    public-data hooks: API first, fallback second
+  admin/                    admin panel (unchanged backend contract)
+server/
+  index.js, app.js          Express API entry point
+  routes/, controllers/, services/, middleware/
+  db/schema/, db/seed/      MySQL schema and seed data
+public/                     logos, icons, local photographs, robots.txt
+qa-screenshots/             QA screenshots and report for the redesigned site
 ```
 
-## Design system
+## 9. Content and data
 
-- Colours: `#FFFFFF` and `#F5F7FA` surfaces, `#0B1020` headings, `#2563EB`
-  primary actions, `#3B82F6` secondary blue, `#22D3EE` cyan accent sparingly,
-  `#C9CED6` borders. Defined in `src/index.css` (`@theme` and `:root` tokens).
-- Typography: Inter (body) and Manrope (display), loaded from Google Fonts
-  (both SIL Open Font License).
-- Motion: short reveals and hover transitions; `prefers-reduced-motion` is
-  respected.
+- Public pages show only data from the API or the bundled fallback. Empty
+  collections render an explicit empty state rather than sample content.
+- Statistics (projects, clients, industries, satisfaction) are calculated from
+  published data only. They stay hidden while the underlying data is empty.
+- The opening-hours line (`All 7 days, 9 AM to 6 PM`) comes from the original
+  website's admin Settings help text. It is a constant in `src/data/site.ts`, not
+  a database field, so it cannot be edited in the admin panel.
 
-## Backend and database
+## Notes
 
-The `server/` directory, database schema, seeds and API contracts are
-unchanged from the original project. The public contact and quote endpoints
-(`POST /api/public/contact`, `POST /api/public/quotes`) keep their validation,
-duplicate-submission check (identical email and message within five minutes)
-and rate limits.
-
-## Known limitations
-
-- The site uses hash routing (`/#/about`), so search engines index the root
-  URL only. A sitemap is not generated for hash URLs.
-- Projects, testimonials, blog posts and job listings are empty until they are
-  added in the admin panel. The site shows empty states instead of sample
-  content.
-- Some homepage and About imagery is loaded from Pexels. Replace these with
-  owned photography before launch.
-
-## Visual QA (this revision)
-
-`scripts/qa-screenshots.mjs` captures full-page and per-section screenshots
-with headless Chromium (`puppeteer-core` plus a Chromium binary via
-`CHROME_PATH`). Screenshots from this revision are in `qa-screenshots/`.
-
-Verified in this revision: type-check, production build, no horizontal
-overflow at 1440px and 390px for the homepage, and screenshots of the hero,
-services, stats band, process and footer areas.
-
-Not yet redesigned in this revision: Portfolio, Technologies, Team, Founder,
-Testimonials and Blog homepage sections, footer, and the dedicated pages
-(About, Services, Portfolio, Team, Careers, Blog, Contact). They keep the
-previous styling.
+- The brand logo files in `public/` are the original ElyvoraTech artwork. Do not
+  replace them with other marks.
+- The repository's `elyvora-tech-website.zip` is the packaged, source-only copy of this
+  project (no `node_modules`, `dist` or `.env`).
