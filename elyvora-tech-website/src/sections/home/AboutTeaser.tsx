@@ -28,14 +28,12 @@ export function AboutTeaser() {
 
         <dl className="mt-14 grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-line bg-line sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
           {values.map((v, i) => (
-            <Reveal key={v.title} delay={i * 0.06}>
-              <div className="h-full bg-white p-7 lg:p-8">
+            <Reveal key={v.title} delay={i * 0.06} className="bg-white p-7 lg:p-8">
                 <dt className="flex items-baseline gap-3">
                   <span className="font-display text-xs font-bold tabular-nums text-[var(--color-action)]">{String(i + 1).padStart(2, "0")}</span>
                   <span className="ely-h3">{v.title}</span>
                 </dt>
                 <dd className="ely-body mt-3 text-[0.95rem] leading-relaxed">{v.text}</dd>
-              </div>
             </Reveal>
           ))}
         </dl>

@@ -83,7 +83,11 @@ function Shell() {
           </motion.main>
         </AnimatePresence>
         {!isAdmin && <Footer />}
-        {!isAdmin && <WhatsAppButton />}
+        {!isAdmin && (
+          <aside aria-label="Quick contact">
+            <WhatsAppButton />
+          </aside>
+        )}
       </QuoteProvider>
     </div>
   );
