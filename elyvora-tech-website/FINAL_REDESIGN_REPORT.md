@@ -6,11 +6,14 @@ no new branding, no backend changes. Project: `elyvora-tech-website/`.
 ## 1. Verdict
 
 The front end is ready for review and staging. It builds, type-checks, renders
-every public route at nine viewport widths with no horizontal overflow, and
-passes the 26 functional checks. **It is not production-ready for data handling**
-until the backend has been run against a real MySQL instance. Contact and quote
-saving, duplicate suppression, rate limits and admin data have not been tested
-in this environment (see section 7).
+every public route at nine viewport widths with no horizontal overflow, has zero
+axe violations on 15 routes, and passes the 26 functional checks. The API passes 23
+checks on Node 20 and Node 22 (validation, auth guards, CORS, headers, rate limits,
+generic errors). Email delivery works through a local SMTP sink. **It is not
+production-ready for data handling** until the database checks have been run against
+a staging MySQL database. Contact and quote persistence, duplicate suppression at the
+database layer, admin login and admin CRUD have not been run in this environment
+(see section 7 and QA_REPORT.md section 4).
 
 ## 2. What was checked
 
@@ -93,16 +96,23 @@ in this environment (see section 7).
 
 **Blocking for production data handling**
 
-- **Backend and database not verified.** MySQL is not available in this sandbox
-  (no server package in apt, no Docker). Contact and quote saving, the 5-minute
-  duplicate suppression, rate limits, admin login and admin data have not been run.
-  The client-side validation and loading states were tested only against the
-  unreachable-server path.
-- **Dependency upgrades (audit-driven, not MySQL-tested).** `npm audit --omit=dev`
-  reported 5 advisories. They are fixed by `mysql2` ^3.27.0, `nodemailer` ^11.4.1
-  (major upgrade), `react-router-dom` ^7.18.8 and a pinned `vite` 7.3.8. The
-  production audit is now clean. The `mysql2` and `nodemailer` upgrades still need
-  testing against MySQL and a live SMTP server. See QA_REPORT.md section 6.
+- **Database not verified.** No MySQL server is available in this sandbox, and no
+  staging database was provided. Contact and quote persistence, the 5-minute duplicate
+  suppression at the database layer, admin login, admin CRUD and record persistence
+  have **not** been run. The 11 database checks in `scripts/qa-api.mjs` are written and
+  ready (`QA_API_DB=1`). See QA_REPORT.md section 4.
+- **First start runs database migrations.** The API applies additive `ALTER TABLE`
+  statements on startup. Back up the database and test on staging first
+  (README section 12).
+- **Backend dependency upgrades are not database-tested.** `mysql2` ^3.27.0 and
+  `nodemailer` ^11.4.1 (a major upgrade) are the audit-driven changes. The mailer was
+  verified against a local SMTP sink, on Node 20 and Node 22, and the wrong-password
+  path fails correctly. Real SMTP delivery is not tested.
+- **Production build needs `VITE_API_URL`** set at build time (README sections 5 and 12).
+- **Windows setup is written, not tested on Windows** (README section 11).
+- **Dependency audit: 0 advisories** for all dependencies. The remaining low esbuild
+  advisory was fixed with an override to esbuild 0.28.2, which is inside Vite's declared
+  range. The production build output is unchanged. See QA_REPORT.md section 3.2.
 
 **Content gaps (by design)**
 
@@ -125,19 +135,19 @@ in this environment (see section 7).
 - `elyvora-tech-icon-gradient.png` (favicon source, 1536×1024, about 1 MB) and the
   Open Graph image (6000×3375, about 1.1 MB) are not resized. Browsers fetch the
   favicon once, and the OG image only for social previews.
-- The hero and About photographs are JPEG (about 440 kB each). WebP or AVIF versions
-  would save roughly half the bytes.
 - `public/images/placeholder-project.jpg` is an original ZIP asset that nothing
   references. It is kept, not deleted, because it came from the original package.
   It is not used anywhere on the site.
 
 ## 8. Recommended next steps
 
-1. Start MySQL. Run `npm run api`. Test `POST /api/public/contact` and
-   `POST /api/public/quotes` for validation, success, duplicate suppression and rate
-   limiting. Test admin login and the admin data screens.
-2. Test the upgraded `mysql2` and `nodemailer` 11 paths against the database and SMTP.
-3. Add real projects, testimonials, blog posts and job openings through the admin.
+1. Back up the database. Restore it into a **staging** database, and start the API
+   against it (README section 12).
+2. Run `node scripts/qa-api.mjs` with `QA_API_DB=1` and staging credentials. This tests
+   persistence, duplicate suppression, admin login and CRUD, and login rate limits.
+3. Send one real test email through the configured SMTP provider, to a staging mailbox.
+4. Add real projects, testimonials, blog posts and job openings through the admin.
    Re-run `scripts/qa-routes.mjs` and `scripts/qa-functional.mjs`.
-4. Optional: add a lint script, convert the hero and About photos to WebP/AVIF,
+5. Test the Windows setup on a Windows machine (README section 11).
+6. Optional: add a lint script, convert the hero and About photos to WebP/AVIF,
    and resize the favicon source.

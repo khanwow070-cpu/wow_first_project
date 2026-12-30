@@ -1,0 +1,1 @@
+{"url":"http://127.0.0.1:4173/#/","preset":"mobile","scores":{"perf":0.87,"a11y":1,"bp":0.96,"seo":1},"lcp":"3.5 s","cls":0,"tbt":"90 ms","fcp":"2.4 s","si":"2.4 s","tti":"3.5 s","totalKB":346,"jsKB":164,"unusedJsKB":46,"unusedCssKB":0}

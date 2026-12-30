@@ -1,0 +1,40 @@
+
+== Part 1: no database required ==
+PASS  health responds with JSON  (503)
+PASS  health reports a status field  ({"ok":false,"status":"degraded","server":"running","database":"disconnected","dbReady":false,"messag)
+PASS  contact rejects empty body with 400  (400)
+PASS  contact rejects malformed JSON with 400  (Request body is not valid JSON.)
+PASS  contact rejects invalid name  (Full Name can contain letters and spaces only.)
+PASS  quote rejects empty body with 400  (400)
+PASS  oversized JSON body rejected (413)  (413)
+PASS  server error response is generic (no stack or SQL)  (Content could not be loaded.)
+PASS  all 28 protected routes reject anonymous requests (401)  (all 401)
+PASS  malformed bearer token rejected  (401)
+PASS  alg=none forged token rejected  (401)
+PASS  tampered token rejected on admin route  (401)
+PASS  login rejects empty credentials with 400  (Email and password are required)
+PASS  unknown API route returns 404 JSON  (404)
+PASS  X-Content-Type-Options: nosniff
+PASS  X-Frame-Options: DENY
+PASS  Content-Security-Policy set
+PASS  X-Powered-By hidden
+PASS  CORS allows configured ALLOWED_ORIGINS  (https://qa-frontend.invalid)
+PASS  CORS denies unknown origin  (none)
+PASS  contact form is rate limited per IP  (429 after 6 requests)
+PASS  rate-limited response has Retry-After  (600)
+PASS  rate-limited response is JSON with a message  (Too many messages sent. Please wait a few minutes and try again.)
+
+== Part 2: database (staging only, QA_API_DB=1) ==
+SKIP  database health is connected  (QA_API_DB=1 not set; staging database not available in this run)
+SKIP  public content retrieval  (QA_API_DB=1 not set; staging database not available in this run)
+SKIP  contact message persisted  (QA_API_DB=1 not set; staging database not available in this run)
+SKIP  duplicate contact suppressed  (QA_API_DB=1 not set; staging database not available in this run)
+SKIP  quote request persisted  (QA_API_DB=1 not set; staging database not available in this run)
+SKIP  duplicate quote suppressed  (QA_API_DB=1 not set; staging database not available in this run)
+SKIP  admin login succeeds  (QA_API_DB=1 not set; staging database not available in this run)
+SKIP  admin login rejects wrong password  (QA_API_DB=1 not set; staging database not available in this run)
+SKIP  admin CRUD create/update/delete  (QA_API_DB=1 not set; staging database not available in this run)
+SKIP  records persist after reload  (QA_API_DB=1 not set; staging database not available in this run)
+SKIP  login failures are rate limited  (QA_API_DB=1 not set; staging database not available in this run)
+
+23 passed, 0 failed, 11 skipped
