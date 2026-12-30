@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AlertCircle, ArrowLeft, Check, Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { API_BASE } from "../lib/api";

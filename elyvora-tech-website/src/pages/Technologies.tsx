@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { usePublicTechnologies } from "../hooks/usePublicData";
+import { usePublicTechnologies } from "../hooks/usePublicTechnologies";
 import { CTASection } from "../components/layout/index";
 import { Reveal, SearchField } from "../components/ui/index";
 

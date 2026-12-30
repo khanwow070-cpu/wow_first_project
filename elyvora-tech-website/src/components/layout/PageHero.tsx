@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 
 /* Editorial page header shared by all dedicated pages: paper ground,
    a single blue eyebrow rule, and the heading set with the homepage

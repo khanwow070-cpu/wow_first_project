@@ -1,5 +1,6 @@
+import "./bootstrap.css";
 import { useCallback, useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 import { ADMIN_INFO_KEY, activityApi, authApi, clearSession, dashboardApi, getStoredAdmin, type ActivityRow, type AdminInfo } from "./api";
 import type { AdminRow } from "./types";
 import { Login } from "./Login";

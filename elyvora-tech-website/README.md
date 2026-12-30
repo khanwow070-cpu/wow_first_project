@@ -160,3 +160,27 @@ qa-screenshots/             QA screenshots and report for the redesigned site
   replace them with other marks.
 - The repository's `elyvora-tech-website.zip` is the packaged, source-only copy of this
   project (no `node_modules`, `dist` or `.env`).
+
+## 10. Fonts, performance and dependencies
+
+- **Fonts are self-hosted.** Inter, Manrope and JetBrains Mono come from the
+  `@fontsource-variable/*` packages and are bundled with the site, so no
+  third-party font request is made. All three are licensed under the SIL Open
+  Font License 1.1 (see the package licence files in `node_modules/@fontsource-variable/`).
+- **Bootstrap is admin-only.** The public site does not load Bootstrap. The admin
+  panel imports it from `src/admin/bootstrap.css`, so its styles do not touch the
+  public pages. The layer order is declared in `src/index.css`.
+- **framer-motion uses `LazyMotion`** with `domAnimation` (set in `src/main.tsx`).
+  Components use the lightweight `m` element, aliased as `motion`. Drag and layout
+  animation are not used anywhere, so they are not bundled.
+- **Technologies fallback data** is loaded only by the Technologies pages and the
+  homepage technology preview (`src/hooks/usePublicTechnologies.ts`).
+- **Logo files:** `public/brand/elyvora-logo-*-480.webp` are 480 px WebP copies of
+  the original logo PNGs in `public/`, used in the header and footer. The originals
+  are unchanged and remain the master artwork.
+- Build output: the entry chunk is about 423 kB (139 kB gzipped). Public CSS is about
+  106 kB (24 kB gzipped), including the self-hosted font-face rules.
+- **Known dependency advisories** (`npm audit --omit=dev`): `mysql2`, `nodemailer`,
+  `react-router` and `semver`. These are existing backend and router dependencies.
+  Their versions were left unchanged on purpose; upgrading them is a separate task
+  that should be tested against MySQL.

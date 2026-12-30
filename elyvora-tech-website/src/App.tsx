@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
 import { Navbar, Footer, QuoteProvider } from "./components/layout/index";
 import { ScrollToTop, WhatsAppButton } from "./components/ui/index";
 import { usePageTitle } from "./hooks/usePageTitle";

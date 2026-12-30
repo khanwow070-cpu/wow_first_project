@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock3, ExternalLink, Mail, MapPin } from "lucide-react";
-import { usePublicBlog, usePublicServices, usePublicTeam, usePublicTechnologies } from "../hooks/usePublicData";
+import { usePublicBlog, usePublicServices, usePublicTeam } from "../hooks/usePublicData";
+import { usePublicTechnologies } from "../hooks/usePublicTechnologies";
 import { usePublicProjects } from "../hooks/usePublicProjects";
 import { CTASection, useQuote } from "../components/layout/index";
 import { DynIcon, GithubIcon, LinkedinIcon, Reveal } from "../components/ui/index";

@@ -1,25 +1,28 @@
 # Continuation notes
 
-## Status
-- Redesign implemented across homepage, dedicated pages and design system (`src/index.css`).
-- `npx tsc --noEmit` passes. `npx vite build` passes (exit 0).
-- Frontend functional QA (`scripts/qa-functional.mjs`): 26/26 at 1440 and 390 px.
-- Route × viewport QA (`scripts/qa-routes.mjs`): 162 page loads, 0 horizontal overflow, 0 hidden-after-scroll, 0 unexpected console errors.
-- Homepage section captures (14 sections × 1920, 1440, 430, 390) in `qa-screenshots/homepage-sections/`.
+Read `FINAL_REDESIGN_REPORT.md` first. It holds the full audit, the fixes made
+in the final pass, and the blocker list.
+
+## Status (final pass)
+- `npx tsc --noEmit` exit 0. `npx vite build` exit 0.
+- Route × viewport QA: 162 loads (18 routes × 9 widths), 0 overflow, 0 hidden content, 0 unexpected errors. Output: `qa-screenshots/`.
+- Functional QA: 26/26 at 1440 and 390 px. Log: `qa-screenshots/functional-run.log`.
+- Homepage section captures (14 sections × 1920, 1440, 430, 390): `qa-screenshots/homepage-sections/`.
+- Mobile sticky header verified under wheel scrolling: `qa-screenshots/mobile-sticky-header/`.
+- Fonts are self-hosted (Fontsource, OFL 1.1). Bootstrap loads only on the admin.
 
 ## Not verified
-- Backend-dependent behaviour: contact and quote saving, duplicate suppression (5 minutes), rate limits, admin data. MySQL is not available in the sandbox, so these were not tested end to end. Run the API against MySQL and test `POST /api/public/contact` and `POST /api/public/quotes` before release.
-- The 390 px hero capture shows the sticky header over the top of the section. This is an artefact of element screenshots; confirm in a normal browser scroll.
-- QA screenshots in `qa-screenshots/` were captured before the final footer hours change; the change is a text-only substitution.
+- Backend and database: contact and quote saving, 5-minute duplicate suppression, rate limits, admin login and admin data. MySQL is not available in this sandbox. Run `npm run api` against MySQL and test these before release.
+- Contact-page map embed (Google Maps iframe): blank in the sandbox because external hosts are blocked. Check it on a live site.
+- Browsers: Chromium only.
 
-## Known limitations
-- Projects, testimonials, blog posts and job openings are empty in the source ZIP. Those sections show empty states until real content is entered in the admin panel.
-- Opening hours are a constant (`OPENING_HOURS` in `src/data/site.ts`), not an admin setting.
-- `puppeteer-core` is not a project dependency; the QA scripts must be run from a folder where it is installed.
-- Unused legacy CSS rules (`.hero-glow`, `.bg-grid-dark`) remain in `src/index.css`; they are no longer applied anywhere.
-- Main JS bundle is above Vite's 500 kB warning threshold; route-level lazy loading is in place, further splitting is optional.
+## Known issues to decide on
+- `npm audit --omit=dev` reports high-severity advisories in `mysql2`, `nodemailer` and `react-router`, plus a moderate one in `semver`. Versions were left unchanged on purpose; upgrade in a separate, database-tested change.
+- No lint script exists in the project.
+- Projects, testimonials, blog posts and job openings are empty in the source ZIP. Empty states show until real content is added through the admin.
+- `public/images/placeholder-project.jpg` is an original asset that nothing references. Kept, not deleted.
 
 ## Next steps
-1. Start MySQL, run `npm run api`, and test contact and quote forms (validation, success, duplicate, rate limit) and admin login.
-2. Add real projects, testimonials, blog posts and job openings through the admin panel when available.
-3. Re-run `scripts/qa-routes.mjs` and `scripts/qa-functional.mjs` after any content change.
+1. Start MySQL and run `npm run api`. Test `POST /api/public/contact` and `POST /api/public/quotes` (validation, success, duplicate, rate limit) and admin login.
+2. Decide on the dependency upgrades and test them against the database.
+3. Add real content through the admin, then re-run `scripts/qa-routes.mjs` and `scripts/qa-functional.mjs`.

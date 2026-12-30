@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
 import { Calendar, CheckCircle2, X } from "lucide-react";
 import { QuoteForm } from "./QuoteForm";
 

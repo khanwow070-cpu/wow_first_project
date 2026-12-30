@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Eye, EyeOff, LogOut, ShieldCheck } from "lucide-react";
 import { authApi, type AdminInfo } from "./api";
 import { Logo } from "../components/layout/Logo";

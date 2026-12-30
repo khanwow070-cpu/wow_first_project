@@ -1,10 +1,12 @@
-@import "bootstrap/dist/css/bootstrap.min.css" layer(bootstrap);
+/* Layer order is fixed here so the admin-only Bootstrap sheet (src/admin/bootstrap.css)
+   keeps its original lowest priority. Bootstrap is no longer loaded on public pages. */
+@layer bootstrap;
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope Variable", "Manrope", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-ink: #0B1020;
   --color-ink-2: #10161e;
@@ -214,6 +216,13 @@ button{ touch-action:manipulation; }
 a{ overflow-wrap:break-word; }
 body{ overflow-x:hidden; }
 img,video,svg{ max-width:100%; }
+/* Element defaults that the removed Bootstrap reboot used to supply and that
+   Tailwind preflight does not reset. Placed in the base layer so any utility
+   class still wins, exactly as before. */
+@layer base {
+  h1, h2, h3, h4, h5, h6 { line-height: 1.2; }
+  label { display: inline-block; }
+}
 h1,h2,h3{ text-wrap:balance; }
 p{ text-wrap:pretty; }
 :focus-visible{ outline:3px solid rgba(34,211,238,.65); outline-offset:2px; border-radius:6px; }

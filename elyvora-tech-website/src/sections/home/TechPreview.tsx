@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { usePublicTechnologies } from "../../hooks/usePublicData";
+import { usePublicTechnologies } from "../../hooks/usePublicTechnologies";
 import { Reveal } from "../../components/ui/Reveal";
 import { cn } from "../../lib/cn";
 

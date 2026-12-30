@@ -1,0 +1,110 @@
+{
+ "/": {
+  "samples": [
+   {
+    "y": 300,
+    "top": 0,
+    "height": 61,
+    "pos": "fixed"
+   },
+   {
+    "y": 1200,
+    "top": 0,
+    "height": 61,
+    "pos": "fixed"
+   },
+   {
+    "y": 2100,
+    "top": 0,
+    "height": 61,
+    "pos": "fixed"
+   },
+   {
+    "y": 3000,
+    "top": 0,
+    "height": 61,
+    "pos": "fixed"
+   },
+   {
+    "y": 3600,
+    "top": 0,
+    "height": 61,
+    "pos": "fixed"
+   }
+  ],
+  "allPinnedTop": true,
+  "menu": "open"
+ },
+ "/services": {
+  "samples": [
+   {
+    "y": 300,
+    "top": 0,
+    "height": 61,
+    "pos": "fixed"
+   },
+   {
+    "y": 1200,
+    "top": 0,
+    "height": 61,
+    "pos": "fixed"
+   },
+   {
+    "y": 2100,
+    "top": 0,
+    "height": 61,
+    "pos": "fixed"
+   },
+   {
+    "y": 3000,
+    "top": 0,
+    "height": 61,
+    "pos": "fixed"
+   },
+   {
+    "y": 3600,
+    "top": 0,
+    "height": 61,
+    "pos": "fixed"
+   }
+  ],
+  "allPinnedTop": true,
+  "menu": "open"
+ },
+ "/contact": {
+  "samples": [
+   {
+    "y": 300,
+    "top": 0,
+    "height": 61,
+    "pos": "fixed"
+   },
+   {
+    "y": 1200,
+    "top": 0,
+    "height": 61,
+    "pos": "fixed"
+   },
+   {
+    "y": 2100,
+    "top": 0,
+    "height": 61,
+    "pos": "fixed"
+   },
+   {
+    "y": 3000,
+    "top": 0,
+    "height": 61,
+    "pos": "fixed"
+   },
+   {
+    "y": 3280,
+    "top": 0,
+    "height": 61,
+    "pos": "fixed"
+   }
+  ],
+  "allPinnedTop": true,
+  "menu": "open"
+ }
+}

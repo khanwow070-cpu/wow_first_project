@@ -1,0 +1,29 @@
+PASS  desktop nav: Home  (#/ | Software, websites and mobile apps for growing bus)
+PASS  desktop nav: About  (#/about | Engineers who care about the outcome.)
+PASS  desktop nav: Services  (#/services | Technology and creative services for every stage o)
+PASS  desktop nav: Portfolio  (#/portfolio | Our work, published as it ships.)
+PASS  desktop nav: Technologies  (#/technologies | A modern stack, chosen with care.)
+PASS  desktop nav: Team  (#/team | The people behind ElyvoraTech.)
+PASS  desktop nav: Careers  (#/careers | Do the best work of your career, with people who c)
+PASS  desktop nav: Blog  (#/blog | Practical notes from the ElyvoraTech team.)
+PASS  desktop nav: Contact  (#/contact | Let's talk about your project.)
+PASS  services dropdown opens  (links=9)
+PASS  services dropdown link navigates  (#/services/video-editing)
+PASS  mobile menu opens
+PASS  mobile menu link navigates and closes
+PASS  mobile menu closes with its close button
+PASS  footer internal links resolve  (17 links)
+PASS  footer social links (none configured in Settings)  (0 external links rendered)
+PASS  quote dialog opens from header
+PASS  contact form renders
+PASS  contact rejects invalid name  (Full Name can contain letters and spaces only.)
+PASS  contact shows a clear message when the API is unreachable  (We could not reach our server just now. Please check your connection and try again.)
+PASS  contact submit re-enables after failure
+PASS  portfolio category filter toggles  (chips=9)
+PASS  services search filters the list  (2 match)
+PASS  blog empty state shown when no posts
+PASS  admin login screen reachable at /admin
+PASS  no uncaught page errors on /about
+
+26/26 functional checks passed.
+ALLDONE

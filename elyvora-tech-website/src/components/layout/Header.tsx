@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronRight, Menu, X } from "lucide-react";
 import { navLinks } from "../../data/site";
 import { cn } from "../../lib/cn";

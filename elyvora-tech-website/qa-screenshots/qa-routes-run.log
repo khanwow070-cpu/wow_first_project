@@ -1,7 +1,7 @@
-1920x1080 / -> h1="Software, websites and mobile apps for g" overflow=0px hidden=0 errors=38 unexpected=0
+1920x1080 / -> h1="Software, websites and mobile apps for g" overflow=0px hidden=0 errors=37 unexpected=0
 1920x1080 /about -> h1="Engineers who care about the outcome." overflow=0px hidden=0 errors=12 unexpected=0
-1920x1080 /services -> h1="Technology and creative services for eve" overflow=0px hidden=0 errors=2 unexpected=0
-1920x1080 /services/video-editing -> h1="Video Editing" overflow=0px hidden=0 errors=6 unexpected=0
+1920x1080 /services -> h1="Technology and creative services for eve" overflow=0px hidden=0 errors=3 unexpected=0
+1920x1080 /services/video-editing -> h1="Video Editing" overflow=0px hidden=0 errors=5 unexpected=0
 1920x1080 /portfolio -> h1="Our work, published as it ships." overflow=0px hidden=0 errors=12 unexpected=0
 1920x1080 /portfolio/does-not-exist -> h1="This page is not available" overflow=0px hidden=0 errors=2 unexpected=0
 1920x1080 /technologies -> h1="A modern stack, chosen with care." overflow=0px hidden=0 errors=2 unexpected=0
@@ -9,17 +9,17 @@
 1920x1080 /team -> h1="The people behind ElyvoraTech." overflow=0px hidden=0 errors=2 unexpected=0
 1920x1080 /team/muhammad-ibrahim -> h1="Muhammad Ibrahim" overflow=0px hidden=0 errors=2 unexpected=0
 1920x1080 /careers -> h1="Do the best work of your career, with pe" overflow=0px hidden=0 errors=2 unexpected=0
-1920x1080 /careers/does-not-exist/apply -> h1="Position not available" overflow=0px hidden=0 errors=2 unexpected=0
+1920x1080 /careers/does-not-exist/apply -> h1="Position not available" overflow=0px hidden=0 errors=3 unexpected=0
 1920x1080 /blog -> h1="Practical notes from the ElyvoraTech tea" overflow=0px hidden=0 errors=2 unexpected=0
 1920x1080 /blog/does-not-exist -> h1="This page is not available" overflow=0px hidden=0 errors=2 unexpected=0
 1920x1080 /contact -> h1="Let's talk about your project." overflow=0px hidden=0 errors=3 unexpected=0
 1920x1080 /privacy-policy -> h1="Your privacy matters to us." overflow=0px hidden=0 errors=0 unexpected=0
 1920x1080 /terms-and-conditions -> h1="Clear terms for working together." overflow=0px hidden=0 errors=0 unexpected=0
 1920x1080 /this-page-does-not-exist -> h1="This page doesn't exist." overflow=0px hidden=0 errors=0 unexpected=0
-1600x900 / -> h1="Software, websites and mobile apps for g" overflow=0px hidden=0 errors=38 unexpected=0
-1600x900 /about -> h1="Engineers who care about the outcome." overflow=0px hidden=0 errors=8 unexpected=0
+1600x900 / -> h1="Software, websites and mobile apps for g" overflow=0px hidden=0 errors=37 unexpected=0
+1600x900 /about -> h1="Engineers who care about the outcome." overflow=0px hidden=0 errors=11 unexpected=0
 1600x900 /services -> h1="Technology and creative services for eve" overflow=0px hidden=0 errors=2 unexpected=0
-1600x900 /services/video-editing -> h1="Video Editing" overflow=0px hidden=0 errors=6 unexpected=0
+1600x900 /services/video-editing -> h1="Video Editing" overflow=0px hidden=0 errors=5 unexpected=0
 1600x900 /portfolio -> h1="Our work, published as it ships." overflow=0px hidden=0 errors=9 unexpected=0
 1600x900 /portfolio/does-not-exist -> h1="This page is not available" overflow=0px hidden=0 errors=2 unexpected=0
 1600x900 /technologies -> h1="A modern stack, chosen with care." overflow=0px hidden=0 errors=2 unexpected=0
@@ -34,13 +34,13 @@
 1600x900 /privacy-policy -> h1="Your privacy matters to us." overflow=0px hidden=0 errors=0 unexpected=0
 1600x900 /terms-and-conditions -> h1="Clear terms for working together." overflow=0px hidden=0 errors=0 unexpected=0
 1600x900 /this-page-does-not-exist -> h1="This page doesn't exist." overflow=0px hidden=0 errors=0 unexpected=0
-1440x900 / -> h1="Software, websites and mobile apps for g" overflow=0px hidden=0 errors=38 unexpected=0
+1440x900 / -> h1="Software, websites and mobile apps for g" overflow=0px hidden=0 errors=37 unexpected=0
 1440x900 /about -> h1="Engineers who care about the outcome." overflow=0px hidden=0 errors=12 unexpected=0
-1440x900 /services -> h1="Technology and creative services for eve" overflow=0px hidden=0 errors=3 unexpected=0
-1440x900 /services/video-editing -> h1="Video Editing" overflow=0px hidden=0 errors=4 unexpected=0
+1440x900 /services -> h1="Technology and creative services for eve" overflow=0px hidden=0 errors=2 unexpected=0
+1440x900 /services/video-editing -> h1="Video Editing" overflow=0px hidden=0 errors=6 unexpected=0
 1440x900 /portfolio -> h1="Our work, published as it ships." overflow=0px hidden=0 errors=12 unexpected=0
 1440x900 /portfolio/does-not-exist -> h1="This page is not available" overflow=0px hidden=0 errors=2 unexpected=0
-1440x900 /technologies -> h1="A modern stack, chosen with care." overflow=0px hidden=0 errors=2 unexpected=0
+1440x900 /technologies -> h1="A modern stack, chosen with care." overflow=0px hidden=0 errors=3 unexpected=0
 1440x900 /technologies/react -> h1="React" overflow=0px hidden=0 errors=4 unexpected=0
 1440x900 /team -> h1="The people behind ElyvoraTech." overflow=0px hidden=0 errors=2 unexpected=0
 1440x900 /team/muhammad-ibrahim -> h1="Muhammad Ibrahim" overflow=0px hidden=0 errors=2 unexpected=0
@@ -52,11 +52,11 @@
 1440x900 /privacy-policy -> h1="Your privacy matters to us." overflow=0px hidden=0 errors=0 unexpected=0
 1440x900 /terms-and-conditions -> h1="Clear terms for working together." overflow=0px hidden=0 errors=0 unexpected=0
 1440x900 /this-page-does-not-exist -> h1="This page doesn't exist." overflow=0px hidden=0 errors=0 unexpected=0
-1366x768 / -> h1="Software, websites and mobile apps for g" overflow=0px hidden=0 errors=38 unexpected=0
-1366x768 /about -> h1="Engineers who care about the outcome." overflow=0px hidden=0 errors=9 unexpected=0
+1366x768 / -> h1="Software, websites and mobile apps for g" overflow=0px hidden=0 errors=37 unexpected=0
+1366x768 /about -> h1="Engineers who care about the outcome." overflow=0px hidden=0 errors=12 unexpected=0
 1366x768 /services -> h1="Technology and creative services for eve" overflow=0px hidden=0 errors=2 unexpected=0
-1366x768 /services/video-editing -> h1="Video Editing" overflow=0px hidden=0 errors=4 unexpected=0
-1366x768 /portfolio -> h1="Our work, published as it ships." overflow=0px hidden=0 errors=12 unexpected=0
+1366x768 /services/video-editing -> h1="Video Editing" overflow=0px hidden=0 errors=6 unexpected=0
+1366x768 /portfolio -> h1="Our work, published as it ships." overflow=0px hidden=0 errors=10 unexpected=0
 1366x768 /portfolio/does-not-exist -> h1="This page is not available" overflow=0px hidden=0 errors=2 unexpected=0
 1366x768 /technologies -> h1="A modern stack, chosen with care." overflow=0px hidden=0 errors=3 unexpected=0
 1366x768 /technologies/react -> h1="React" overflow=0px hidden=0 errors=4 unexpected=0
@@ -70,11 +70,11 @@
 1366x768 /privacy-policy -> h1="Your privacy matters to us." overflow=0px hidden=0 errors=0 unexpected=0
 1366x768 /terms-and-conditions -> h1="Clear terms for working together." overflow=0px hidden=0 errors=0 unexpected=0
 1366x768 /this-page-does-not-exist -> h1="This page doesn't exist." overflow=0px hidden=0 errors=0 unexpected=0
-1024x768 / -> h1="Software, websites and mobile apps for g" overflow=0px hidden=0 errors=38 unexpected=0
+1024x768 / -> h1="Software, websites and mobile apps for g" overflow=0px hidden=0 errors=35 unexpected=0
 1024x768 /about -> h1="Engineers who care about the outcome." overflow=0px hidden=0 errors=12 unexpected=0
 1024x768 /services -> h1="Technology and creative services for eve" overflow=0px hidden=0 errors=3 unexpected=0
 1024x768 /services/video-editing -> h1="Video Editing" overflow=0px hidden=0 errors=4 unexpected=0
-1024x768 /portfolio -> h1="Our work, published as it ships." overflow=0px hidden=0 errors=9 unexpected=0
+1024x768 /portfolio -> h1="Our work, published as it ships." overflow=0px hidden=0 errors=12 unexpected=0
 1024x768 /portfolio/does-not-exist -> h1="This page is not available" overflow=0px hidden=0 errors=2 unexpected=0
 1024x768 /technologies -> h1="A modern stack, chosen with care." overflow=0px hidden=0 errors=2 unexpected=0
 1024x768 /technologies/react -> h1="React" overflow=0px hidden=0 errors=4 unexpected=0
@@ -88,11 +88,11 @@
 1024x768 /privacy-policy -> h1="Your privacy matters to us." overflow=0px hidden=0 errors=0 unexpected=0
 1024x768 /terms-and-conditions -> h1="Clear terms for working together." overflow=0px hidden=0 errors=0 unexpected=0
 1024x768 /this-page-does-not-exist -> h1="This page doesn't exist." overflow=0px hidden=0 errors=0 unexpected=0
-768x1024 / -> h1="Software, websites and mobile apps for g" overflow=0px hidden=0 errors=38 unexpected=0
-768x1024 /about -> h1="Engineers who care about the outcome." overflow=0px hidden=0 errors=12 unexpected=0
+768x1024 / -> h1="Software, websites and mobile apps for g" overflow=0px hidden=0 errors=36 unexpected=0
+768x1024 /about -> h1="Engineers who care about the outcome." overflow=0px hidden=0 errors=10 unexpected=0
 768x1024 /services -> h1="Technology and creative services for eve" overflow=0px hidden=0 errors=2 unexpected=0
 768x1024 /services/video-editing -> h1="Video Editing" overflow=0px hidden=0 errors=4 unexpected=0
-768x1024 /portfolio -> h1="Our work, published as it ships." overflow=0px hidden=0 errors=9 unexpected=0
+768x1024 /portfolio -> h1="Our work, published as it ships." overflow=0px hidden=0 errors=12 unexpected=0
 768x1024 /portfolio/does-not-exist -> h1="This page is not available" overflow=0px hidden=0 errors=2 unexpected=0
 768x1024 /technologies -> h1="A modern stack, chosen with care." overflow=0px hidden=0 errors=2 unexpected=0
 768x1024 /technologies/react -> h1="React" overflow=0px hidden=0 errors=4 unexpected=0
@@ -106,14 +106,14 @@
 768x1024 /privacy-policy -> h1="Your privacy matters to us." overflow=0px hidden=0 errors=0 unexpected=0
 768x1024 /terms-and-conditions -> h1="Clear terms for working together." overflow=0px hidden=0 errors=0 unexpected=0
 768x1024 /this-page-does-not-exist -> h1="This page doesn't exist." overflow=0px hidden=0 errors=0 unexpected=0
-430x932 / -> h1="Software, websites and mobile apps for g" overflow=0px hidden=0 errors=38 unexpected=0
-430x932 /about -> h1="Engineers who care about the outcome." overflow=0px hidden=0 errors=8 unexpected=0
+430x932 / -> h1="Software, websites and mobile apps for g" overflow=0px hidden=0 errors=36 unexpected=0
+430x932 /about -> h1="Engineers who care about the outcome." overflow=0px hidden=0 errors=11 unexpected=0
 430x932 /services -> h1="Technology and creative services for eve" overflow=0px hidden=0 errors=3 unexpected=0
 430x932 /services/video-editing -> h1="Video Editing" overflow=0px hidden=0 errors=4 unexpected=0
-430x932 /portfolio -> h1="Our work, published as it ships." overflow=0px hidden=0 errors=12 unexpected=0
+430x932 /portfolio -> h1="Our work, published as it ships." overflow=0px hidden=0 errors=11 unexpected=0
 430x932 /portfolio/does-not-exist -> h1="This page is not available" overflow=0px hidden=0 errors=2 unexpected=0
 430x932 /technologies -> h1="A modern stack, chosen with care." overflow=0px hidden=0 errors=2 unexpected=0
-430x932 /technologies/react -> h1="React" overflow=0px hidden=0 errors=4 unexpected=0
+430x932 /technologies/react -> h1="React" overflow=0px hidden=0 errors=5 unexpected=0
 430x932 /team -> h1="The people behind ElyvoraTech." overflow=0px hidden=0 errors=2 unexpected=0
 430x932 /team/muhammad-ibrahim -> h1="Muhammad Ibrahim" overflow=0px hidden=0 errors=2 unexpected=0
 430x932 /careers -> h1="Do the best work of your career, with pe" overflow=0px hidden=0 errors=2 unexpected=0
@@ -124,14 +124,14 @@
 430x932 /privacy-policy -> h1="Your privacy matters to us." overflow=0px hidden=0 errors=0 unexpected=0
 430x932 /terms-and-conditions -> h1="Clear terms for working together." overflow=0px hidden=0 errors=0 unexpected=0
 430x932 /this-page-does-not-exist -> h1="This page doesn't exist." overflow=0px hidden=0 errors=0 unexpected=0
-390x844 / -> h1="Software, websites and mobile apps for g" overflow=0px hidden=0 errors=38 unexpected=0
-390x844 /about -> h1="Engineers who care about the outcome." overflow=0px hidden=0 errors=9 unexpected=0
+390x844 / -> h1="Software, websites and mobile apps for g" overflow=0px hidden=0 errors=37 unexpected=0
+390x844 /about -> h1="Engineers who care about the outcome." overflow=0px hidden=0 errors=11 unexpected=0
 390x844 /services -> h1="Technology and creative services for eve" overflow=0px hidden=0 errors=2 unexpected=0
-390x844 /services/video-editing -> h1="Video Editing" overflow=0px hidden=0 errors=4 unexpected=0
-390x844 /portfolio -> h1="Our work, published as it ships." overflow=0px hidden=0 errors=11 unexpected=0
+390x844 /services/video-editing -> h1="Video Editing" overflow=0px hidden=0 errors=6 unexpected=0
+390x844 /portfolio -> h1="Our work, published as it ships." overflow=0px hidden=0 errors=12 unexpected=0
 390x844 /portfolio/does-not-exist -> h1="This page is not available" overflow=0px hidden=0 errors=2 unexpected=0
 390x844 /technologies -> h1="A modern stack, chosen with care." overflow=0px hidden=0 errors=2 unexpected=0
-390x844 /technologies/react -> h1="React" overflow=0px hidden=0 errors=6 unexpected=0
+390x844 /technologies/react -> h1="React" overflow=0px hidden=0 errors=4 unexpected=0
 390x844 /team -> h1="The people behind ElyvoraTech." overflow=0px hidden=0 errors=2 unexpected=0
 390x844 /team/muhammad-ibrahim -> h1="Muhammad Ibrahim" overflow=0px hidden=0 errors=2 unexpected=0
 390x844 /careers -> h1="Do the best work of your career, with pe" overflow=0px hidden=0 errors=2 unexpected=0
@@ -142,13 +142,13 @@
 390x844 /privacy-policy -> h1="Your privacy matters to us." overflow=0px hidden=0 errors=0 unexpected=0
 390x844 /terms-and-conditions -> h1="Clear terms for working together." overflow=0px hidden=0 errors=0 unexpected=0
 390x844 /this-page-does-not-exist -> h1="This page doesn't exist." overflow=0px hidden=0 errors=0 unexpected=0
-375x812 / -> h1="Software, websites and mobile apps for g" overflow=0px hidden=0 errors=36 unexpected=0
+375x812 / -> h1="Software, websites and mobile apps for g" overflow=0px hidden=0 errors=37 unexpected=0
 375x812 /about -> h1="Engineers who care about the outcome." overflow=0px hidden=0 errors=12 unexpected=0
 375x812 /services -> h1="Technology and creative services for eve" overflow=0px hidden=0 errors=3 unexpected=0
-375x812 /services/video-editing -> h1="Video Editing" overflow=0px hidden=0 errors=6 unexpected=0
-375x812 /portfolio -> h1="Our work, published as it ships." overflow=0px hidden=0 errors=11 unexpected=0
+375x812 /services/video-editing -> h1="Video Editing" overflow=0px hidden=0 errors=4 unexpected=0
+375x812 /portfolio -> h1="Our work, published as it ships." overflow=0px hidden=0 errors=12 unexpected=0
 375x812 /portfolio/does-not-exist -> h1="This page is not available" overflow=0px hidden=0 errors=2 unexpected=0
-375x812 /technologies -> h1="A modern stack, chosen with care." overflow=0px hidden=0 errors=2 unexpected=0
+375x812 /technologies -> h1="A modern stack, chosen with care." overflow=0px hidden=0 errors=3 unexpected=0
 375x812 /technologies/react -> h1="React" overflow=0px hidden=0 errors=4 unexpected=0
 375x812 /team -> h1="The people behind ElyvoraTech." overflow=0px hidden=0 errors=2 unexpected=0
 375x812 /team/muhammad-ibrahim -> h1="Muhammad Ibrahim" overflow=0px hidden=0 errors=2 unexpected=0
